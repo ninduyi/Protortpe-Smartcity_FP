@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Prototype konseptual sistem pemilahan sampah berbasis kamera, penimbangan digital, dan dashboard monitoring.">
+  <title>SmartWaste | Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" onerror="var s=document.createElement('script');s.type='module';s.src='https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js';document.head.appendChild(s);"></script>
+  <script src="assets/models-fallback.js"></script>
+  <style>
+    :root{--bg:#f2f6f2;--surface:#fff;--ink:#0b1b14;--muted:#495b52;--line:#d4e0d6;--green:#146348;--green-dark:#0d2b22;--mint:#dff3e4;--accent:#6ee79a;--shadow:0 20px 50px rgba(13,43,34,.10);--radius:18px;--font-display:'Inter',sans-serif;--font-body:'Inter',sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.6 var(--font-body)}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}model-viewer{display:block}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .header{position:sticky;top:0;z-index:20;background:rgba(242,246,242,.92);backdrop-filter:blur(16px);border-bottom:1.5px solid #dbe5dc}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font:700 18px/1 var(--font-display);letter-spacing:-.04em;color:var(--green-dark)}.brand-mark{width:40px;height:40px;flex:0 0 40px;border-radius:11px;overflow:hidden;background:var(--green-dark);box-shadow:0 6px 16px rgba(13,43,34,.18)}.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}.navlinks{display:flex;gap:30px;align-items:center}.navlinks a{font-size:13px;font-weight:700;color:#41544a}.navlinks a:hover{color:var(--green)}.nav-cta{padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:var(--green-dark);transition:.18s}.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(13,43,34,.2)}
+    .hero{padding:72px 0 68px;background:radial-gradient(circle at 85% 20%,rgba(110,231,154,.22),transparent 48%),linear-gradient(125deg,#e4efe6 0%,#f2f6f2 62%)}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:52px}.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--green);font:700 11px/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase}.kicker:before{content:'';width:20px;height:2px;background:var(--green)}.hero h1{font:900 clamp(44px,6vw,72px)/1.02 var(--font-body);letter-spacing:-.045em;margin:18px 0 20px;max-width:600px}.hero p{font-size:16px;line-height:1.7;color:var(--muted);max-width:500px;font-weight:500}.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{border:0;border-radius:999px;padding:14px 22px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.18s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--green-dark);color:#fff;box-shadow:0 12px 26px rgba(13,43,34,.22)}.btn-secondary{background:#fff;border:1.5px solid #c5d5c8;color:var(--green-dark)}.hero-model{min-width:0}.hero-model img{width:100%;height:385px;object-fit:cover;border-radius:20px;display:block;box-shadow:0 24px 54px rgba(13,43,34,.14)}
+    .quickfacts{background:linear-gradient(135deg,var(--green-dark) 0%,#144536 100%);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}.facts{display:grid;grid-template-columns:repeat(3,1fr);padding:34px 0}.fact{padding:6px 28px;border-right:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:8px}.fact:first-child{padding-left:0}.fact:last-child{border:0}.fact-kicker{font:700 10px/1 var(--font-display);letter-spacing:.13em;text-transform:uppercase;color:rgba(110,231,154,.85)}.fact strong{display:flex;align-items:baseline;gap:8px;font:800 30px/1.05 var(--font-display);letter-spacing:-.04em;color:#fff}.fact strong em{font-style:normal;color:var(--accent)}.fact-sub{font-size:12px;font-weight:500;color:rgba(223,243,228,.78)}
+    .section{padding:86px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:32px}.section-head h2{font:800 clamp(30px,4vw,46px)/1.06 var(--font-display);letter-spacing:-.04em;margin:12px 0 0}.section-head p{font-size:14px;line-height:1.65;color:var(--muted);max-width:390px;font-weight:500}.prototype-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.72fr);gap:22px}.viewer-card{min-width:0}.viewer-top{display:flex;align-items:center;justify-content:space-between;padding:4px 0 12px;gap:12px}.viewer-top strong{font:700 15px/1.2 var(--font-display);letter-spacing:-.02em}.viewer-top span{font-size:11px;font-weight:500;color:var(--muted)}.main-viewer{width:100%;height:540px;background:radial-gradient(circle at 50% 55%,rgba(110,231,154,.2),transparent 66%);--poster-color:transparent}.component-stack{display:grid;gap:11px;align-content:start}.component-card{background:#fff;border:1.5px solid var(--line);border-left:4px solid var(--green-dark);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;box-shadow:0 4px 14px rgba(13,43,34,.04);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s,border-color .22s,background .22s,color .22s}.component-card:hover{border-color:var(--green);border-left-color:var(--accent);transform:translateX(4px);box-shadow:0 12px 28px rgba(13,43,34,.09)}.component-card.is-active{background:var(--green-dark);border-color:var(--green-dark);border-left-color:var(--accent);color:#fff;box-shadow:0 16px 34px rgba(13,43,34,.18)}.component-index{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:var(--green-dark);display:grid;place-items:center;color:#fff;font:700 12px/1 var(--font-display);transition:background .22s}.component-card.is-active .component-index{background:rgba(255,255,255,.14)}.component-card b{font:700 14px/1.3 var(--font-display);display:block;margin:0 0 4px}.component-card p{font-size:12px;line-height:1.55;font-weight:500;color:var(--muted);margin:0;transition:color .22s}.component-card.is-active p{color:rgba(223,243,228,.82)}
+    .flow-section{background:#e4efe6;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.flow-step{display:flex;flex-direction:column;opacity:0;transform:translateX(-24px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}.flow-grid.is-visible .flow-step{opacity:1;transform:translateX(0)}.flow-step:nth-child(2){transition-delay:.12s}.flow-step:nth-child(3){transition-delay:.24s}.flow-step:nth-child(4){transition-delay:.36s}.flow-no{font:700 12px/1 var(--font-display);letter-spacing:.08em;padding-left:26px;margin-bottom:10px;color:var(--green-dark)}.flow-step:nth-child(2) .flow-no{color:#14533e}.flow-step:nth-child(3) .flow-no{color:#197856}.flow-step:nth-child(4) .flow-no{color:#1f8a5e}.flow-chevron{position:relative;height:112px;display:grid;place-items:center;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%,26px 50%);background:var(--green-dark);color:var(--accent);overflow:hidden;transition:transform .25s cubic-bezier(.22,1,.36,1),filter .25s}.flow-step:nth-child(2) .flow-chevron{background:#14533e;color:var(--accent)}.flow-step:nth-child(3) .flow-chevron{background:#197856;color:#fff}.flow-step:nth-child(4) .flow-chevron{background:#259b6a;color:#fff}.flow-chevron::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.22) 50%,transparent 75%);transform:translateX(-120%);animation:chevronSweep 3.4s ease-in-out infinite}.flow-step:nth-child(2) .flow-chevron::after{animation-delay:.45s}.flow-step:nth-child(3) .flow-chevron::after{animation-delay:.9s}.flow-step:nth-child(4) .flow-chevron::after{animation-delay:1.35s}.flow-chevron svg{width:38px;height:38px;position:relative;z-index:1;transition:transform .25s cubic-bezier(.22,1,.36,1)}.flow-step:hover .flow-chevron{transform:translateX(5px);filter:brightness(1.08)}.flow-step:hover .flow-chevron svg{transform:scale(1.12)}.flow-copy{padding:16px 8px 0 26px}.flow-copy h3{font:700 18px/1.2 var(--font-display);letter-spacing:-.02em;margin:0 0 6px;color:var(--ink)}.flow-copy p{font-size:13px;line-height:1.55;font-weight:500;color:var(--muted);margin:0}@keyframes chevronSweep{0%,15%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+    .dashboard-shell{background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;background:var(--green-dark);color:#fff}.dashboard-head b{font:700 15px/1 var(--font-display);letter-spacing:-.02em}.demo-tag{font:700 10px/1 var(--font-display);letter-spacing:.08em;color:var(--green-dark);background:var(--accent);padding:6px 12px;border-radius:999px}.dash-body{padding:22px}.metric-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.metric{padding:16px;border:1.5px solid var(--line);border-radius:14px;min-width:0;background:#fafcfa}.metric span{font-size:11px;font-weight:700;color:var(--muted);display:block}.metric strong{font:800 25px/1.1 var(--font-display);display:block;margin-top:8px;letter-spacing:-.04em;color:var(--green-dark)}.metric small{font-size:11px;color:#687a70;font-weight:500}.dash-lower{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}.dash-panel{border:1.5px solid var(--line);border-radius:15px;padding:18px;min-width:0}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.panel-title b{font:700 13px/1.2 var(--font-display)}.panel-title span{font-size:11px;font-weight:500;color:var(--muted)}.bar-list{display:grid;gap:14px}.bar-line{display:grid;grid-template-columns:98px 1fr 56px;align-items:center;gap:10px;font-size:11px;font-weight:700;color:#394c42}.bar-track{height:10px;border-radius:99px;background:#e8efe9;overflow:hidden}.bar-fill{height:100%;border-radius:99px;transition:width .25s}.bar-fill.org{background:#2ea866}.bar-fill.pla{background:#3b82f6}.bar-fill.krt{background:#eab308}.bar-fill.res{background:#6b7280}.bar-value{text-align:right;font-variant-numeric:tabular-nums}.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.demo-actions button{border:1.5px solid #c5d5c8;background:#fff;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:700;color:var(--green-dark);transition:.15s}.demo-actions button:hover{background:var(--green-dark);border-color:var(--green-dark);color:var(--accent)}.history{width:100%;border-collapse:collapse;font-size:11px}.history th{text-align:left;color:#687a70;font-weight:700;padding:0 8px 10px}.history td{padding:10px 8px;border-top:1px solid #e7eee8;color:#273830;font-weight:500}.history-note{font-size:11px;color:#687a70;margin-top:14px;line-height:1.5}
+    .pyrolysis{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center;margin-top:20px;padding:22px;border:1.5px solid var(--line);background:#fff;border-radius:20px}.pyrolysis model-viewer{width:100%;height:260px;background:transparent;--poster-color:transparent}.pyrolysis h3{font:800 21px/1.2 var(--font-display);letter-spacing:-.03em;margin:12px 0 8px}.pyrolysis p{font-size:13px;line-height:1.65;font-weight:500;color:var(--muted)}.note{font-size:11px;font-weight:500;color:#687a70;margin-top:12px;line-height:1.55}
+    .about-section{background:#e4efe6;border-bottom:1.5px solid var(--line)}.about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:start}.about-lead p{font-size:15px;line-height:1.75;color:var(--muted);margin:16px 0 0;font-weight:500;max-width:460px}.about-cards{display:grid;gap:12px}.about-card{background:#fff;border:1.5px solid #cfe0d2;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}.about-no{font:700 11px/1 var(--font-display);letter-spacing:.1em;color:var(--green)}.about-card h3{font:700 17px/1.25 var(--font-display);margin:2px 0 4px;letter-spacing:-.02em}.about-card p{font-size:13px;line-height:1.6;color:var(--muted);margin:0;font-weight:500}
+    .footer{padding:16px 0 32px;background:transparent;border-top:0;color:rgba(11,27,20,.22);font-size:11px;font-weight:500}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}.reveal.is-visible{opacity:1;transform:translateY(0)}@media(prefers-reduced-motion:reduce){.reveal,.flow-step{opacity:1!important;transform:none!important;transition:none!important}}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero-model{max-width:720px}.prototype-layout{grid-template-columns:1fr}.component-stack{grid-template-columns:repeat(2,1fr)}.metric-grid{grid-template-columns:repeat(3,1fr)}.flow-grid{grid-template-columns:repeat(2,1fr);gap:20px 10px}.about-grid{grid-template-columns:1fr;gap:24px}}
+    @media(max-width:620px){.wrap{width:min(100% - 28px,1160px)}.nav{height:64px}.navlinks{display:none}.hero{padding:48px 0}.hero h1{font-size:40px}.hero p{font-size:14px}.hero-model img{height:285px}.facts{grid-template-columns:repeat(3,1fr);padding:22px 0}.fact{padding:4px 10px;gap:5px}.fact-kicker{font-size:8px}.fact strong{font-size:20px;gap:5px}.fact-sub{font-size:10px}.section{padding:60px 0}.section-head{display:block}.section-head p{margin-top:12px}.main-viewer{height:360px}.category-grid{grid-template-columns:1fr 1fr}.component-stack{grid-template-columns:1fr 1fr}.component-card{padding:13px;gap:9px}.component-card p{font-size:10px}.metric-grid{grid-template-columns:repeat(2,1fr)}.dash-lower{grid-template-columns:1fr}.dashboard-head{padding:15px}.dash-body{padding:14px}.flow-grid{grid-template-columns:1fr;gap:18px}.flow-chevron{height:88px}.flow-copy{padding:12px 4px 0 24px}.pyrolysis{grid-template-columns:1fr;padding:16px}.pyrolysis model-viewer{height:220px}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="SmartWaste home">
+        <span class="brand-mark"><img src="assets/logo-3d.jpg" alt="Logo SmartWaste"></span>
+        <span>SmartWaste</span>
+      </a>
+      <nav class="navlinks"><a href="#about">Tentang</a><a href="#prototype">Prototype 3D</a><a href="#workflow">Alur Sistem</a><a href="#dashboard">Dashboard</a></nav>
+      <a class="nav-cta" href="#prototype">Jelajahi model</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Smart waste sorting system</div>
+          <h1>Pemilahan sampah yang lebih <span style="color:var(--green)">terukur.</span></h1>
+          <p>Rancangan alat dengan kamera pemilah dan timbangan digital per wadah untuk membantu TPS3R mencatat arus sampah harian secara lebih rapi.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#prototype">Lihat prototype <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#dashboard">Coba dashboard</a></div>
+        </div>
+        <div class="hero-model">
+          <img src="assets/hero-cover.jpg" alt="Ilustrasi sistem pemilahan sampah pintar Smart Waste">
+        </div>
+      </div>
+    </section>
+
+    <section class="quickfacts" id="quickfacts">
+      <div class="wrap facts">
+        <div class="fact"><span class="fact-kicker">01 / Wadah terpisah</span><strong><em>4</em>kategori</strong><span class="fact-sub">Organik, plastik, kertas/logam, residu</span></div>
+        <div class="fact"><span class="fact-kicker">02 / Sensor berat</span><strong><em>4</em>load cell</strong><span class="fact-sub">Catat bobot tiap wadah otomatis</span></div>
+        <div class="fact"><span class="fact-kicker">03 / Pantauan</span><strong><em>1</em>dashboard</strong><span class="fact-sub">Semua catatan terkumpul di satu layar</span></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-lead">
+          <div class="kicker">Tentang SmartWaste</div>
+          <h2 style="font:800 clamp(30px,4vw,44px)/1.06 var(--font-display);letter-spacing:-.04em;margin:14px 0 0">Bukan sekadar memilah sampah.</h2>
+          <p>Kami merancang SmartWaste agar hasil pemilahan tidak berhenti di tempat sampah saja, tapi langsung terukur datanya. Dari kamera yang mengenali jenis sampah hingga timbangan di tiap wadah, semuanya kami hubungkan ke satu alur pencatatan.</p>
+        </div>
+        <div class="about-cards">
+          <article class="about-card">
+            <span class="about-no">01 / IDENTIFIKASI</span>
+            <h3>Kenali sebelum dipilah.</h3>
+            <p>Kamera membaca jenis sampah yang masuk lalu mengelompokkannya ke kategori organik, plastik, kertas/logam, atau residu.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-no">02 / PENGUKURAN</span>
+            <h3>Setiap kilogram punya catatan.</h3>
+            <p>Keempat wadah dilengkapi load cell untuk menimbang berat masing-masing kategori secara langsung.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-no">03 / MONITORING</span>
+            <h3>Dari wadah menuju dashboard.</h3>
+            <p>Data berat dan kategorinya dirangkum menjadi informasi harian, komposisi sampah, dan riwayat pemilahan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prototype">
+      <div class="wrap">
+        <div class="prototype-layout">
+          <div class="viewer-card">
+            <div class="viewer-top"><strong id="modelTitle">Mini Smart Waste Sorter</strong><span><button id="resetViewBtn" type="button" style="display:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--green-dark);margin-right:8px">Reset zoom</button>Drag untuk memutar · Scroll untuk zoom</span></div>
+            <model-viewer id="mainViewer" class="main-viewer" src="assets/mini_smart_waste_sorter.glb" alt="Prototype 3D Smart Waste Sorter" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="10deg" shadow-intensity="1" exposure="1.05" environment-image="neutral" camera-orbit="25deg 72deg auto" field-of-view="30deg" interaction-prompt="none"></model-viewer>
+          </div>
+          <aside class="component-stack">
+            <article class="component-card" data-target="0.15m 0.505m 0.112m" data-orbit="35deg 70deg 0.72m" data-fov="24deg"><span class="component-index">01</span><div><b>Kamera AI</b><p>Membaca jenis sampah yang masuk sebelum diarahkan ke wadah yang pas.</p></div></article>
+            <article class="component-card" data-target="0.15m 0.237m 0.11m" data-orbit="-15deg 62deg 0.9m" data-fov="26deg"><span class="component-index">02</span><div><b>Area pemilahan</b><p>Jalur pembagi yang mengarahkan sampah ke salah satu dari empat wadah.</p></div></article>
+            <article class="component-card" data-target="0.231m 0.048m 0.308m" data-orbit="25deg 84deg 0.8m" data-fov="25deg"><span class="component-index">03</span><div><b>Load cell</b><p>Sensor di bawah tiap wadah untuk membaca perubahan berat secara langsung.</p></div></article>
+            <article class="component-card" data-target="0.42m 0.282m 0.11m" data-orbit="105deg 72deg 0.78m" data-fov="25deg"><span class="component-index">04</span><div><b>Unit kontrol</b><p>Menghubungkan pembacaan kamera dan timbangan, lalu mengirimnya ke dashboard.</p></div></article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section flow-section" id="workflow">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Alur sistem</div><h2>Dari pilah sampai tercatat.</h2></div><p>Empat langkah sederhana bagaimana sampah yang masuk berubah jadi catatan berat.</p></div>
+        <div class="flow-grid" id="flowGrid">
+          <article class="flow-step">
+            <span class="flow-no">01 / MASUK</span>
+            <div class="flow-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v5"/><path d="M14 11v5"/></svg>
+            </div>
+            <div class="flow-copy"><h3>Sampah ditaruh</h3><p>Sampah masuk ke area inspeksi tepat di bawah kamera.</p></div>
+          </article>
+          <article class="flow-step">
+            <span class="flow-no">02 / DETEKSI</span>
+            <div class="flow-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>
+            </div>
+            <div class="flow-copy"><h3>Kamera membaca</h3><p>Sistem mengenali jenisnya, mulai dari organik, plastik, kertas/logam, hingga residu.</p></div>
+          </article>
+          <article class="flow-step">
+            <span class="flow-no">03 / TIMBANG</span>
+            <div class="flow-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4"/><path d="M5 10h14l-1.5 9h-11Z"/><circle cx="12" cy="14.5" r="2.2"/><path d="M9 7h6"/></svg>
+            </div>
+            <div class="flow-copy"><h3>Bobot dicatat</h3><p>Load cell di wadah tujuan langsung menghitung tambahan beratnya.</p></div>
+          </article>
+          <article class="flow-step">
+            <span class="flow-no">04 / PANTAU</span>
+            <div class="flow-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 15v-3"/><path d="M12 15V9"/><path d="M16 15v-5"/></svg>
+            </div>
+            <div class="flow-copy"><h3>Masuk dashboard</h3><p>Angka akumulasi dan riwayat terbaru langsung diperbarui.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dashboard">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Monitoring</div><h2>Simulasi catatan harian.</h2></div><p>Klik tombol sampel di bawah untuk melihat bagaimana angka, grafik, dan riwayat ikut berubah.</p></div>
+        <div class="dashboard-shell">
+          <div class="dashboard-head"><b>Waste monitoring</b><span class="demo-tag">DATA SIMULASI</span></div>
+          <div class="dash-body">
+            <div class="metric-grid">
+              <div class="metric"><span>Total tercatat</span><strong id="totalWeight">128,5 kg</strong><small>Akumulasi</small></div>
+              <div class="metric"><span>Organik</span><strong id="organicWeight">42,8 kg</strong><small>Wadah 01</small></div>
+              <div class="metric"><span>Plastik</span><strong id="plasticWeight">36,4 kg</strong><small>Wadah 02</small></div>
+              <div class="metric"><span>Kertas / logam</span><strong id="paperWeight">27,1 kg</strong><small>Wadah 03</small></div>
+              <div class="metric"><span>Residu</span><strong id="residualWeight">22,2 kg</strong><small>Wadah 04</small></div>
+            </div>
+            <div class="dash-lower">
+              <div class="dash-panel"><div class="panel-title"><b>Komposisi kategori</b><span>Berat kumulatif</span></div><div class="bar-list" id="categoryBars">
+                <div class="bar-line"><span>Organik</span><div class="bar-track"><div class="bar-fill org" style="width:33.3%"></div></div><span class="bar-value">42,8 kg</span></div>
+                <div class="bar-line"><span>Plastik</span><div class="bar-track"><div class="bar-fill pla" style="width:28.3%"></div></div><span class="bar-value">36,4 kg</span></div>
+                <div class="bar-line"><span>Kertas/logam</span><div class="bar-track"><div class="bar-fill krt" style="width:21.1%"></div></div><span class="bar-value">27,1 kg</span></div>
+                <div class="bar-line"><span>Residu</span><div class="bar-track"><div class="bar-fill res" style="width:17.3%"></div></div><span class="bar-value">22,2 kg</span></div>
+              </div>
+              <div class="demo-actions"><button data-add="plastic">+ Botol plastik</button><button data-add="organic">+ Organik</button><button data-add="paper">+ Kertas</button><button data-add="residual">+ Residu</button></div>
+              </div>
+              <div class="dash-panel"><div class="panel-title"><b>Riwayat terbaru</b><span id="historyCount">4 catatan</span></div><div style="overflow:auto"><table class="history"><thead><tr><th>Objek</th><th>Kategori</th><th>Berat</th></tr></thead><tbody id="historyBody"><tr><td>Botol PET</td><td>Plastik</td><td>0,18 kg</td></tr><tr><td>Kulit pisang</td><td>Organik</td><td>0,12 kg</td></tr><tr><td>Kardus</td><td>Kertas/logam</td><td>0,24 kg</td></tr><tr><td>Bungkus multilayer</td><td>Residu</td><td>0,04 kg</td></tr></tbody></table></div><p class="history-note">Angka di atas hanya simulasi antarmuka untuk demo, belum terhubung ke sensor fisik.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="pyrolysis">
+          <model-viewer src="assets/pyrolysis_module.glb" alt="Model konseptual modul pirolisis" camera-controls auto-rotate rotation-per-second="9deg" shadow-intensity=".8" exposure="1.05" environment-image="neutral" camera-orbit="25deg 70deg 2.5m" interaction-prompt="none"></model-viewer>
+          <div><div class="kicker">Pengolahan lanjutan</div><h3>Modul pirolisis plastik</h3><p>Sampah plastik yang sudah terpisah bisa diarahkan ke jalur pirolisis sebagai pengolahan lanjutan. Model di samping hanya ilustrasi konsep, bukan unit reaktor yang siap beroperasi.</p><p class="note">Pada penerapan nyata, sistem seperti ini tetap wajib dilengkapi pemantauan suhu, kontrol gas, serta izin dan standar keselamatan fasilitas.</p></div>
+        </div>
+        <p class="note">Catatan: berat sampah yang tercatat terpilah tidak otomatis berarti seluruhnya berhasil dialihkan dari TPA. Angka pengalihan tetap harus dicek dari proses pengolahan akhirnya.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><span>SmartWaste · Prototype konseptual</span><span>Dashboard menggunakan data simulasi</span></div></footer>
+
+  <script>
+    const allViewers = Array.from(document.querySelectorAll('model-viewer'));
+    const fallbackBlobUrls = {};
+
+    function getFallbackBlobUrl(path) {
+      if (fallbackBlobUrls[path]) return fallbackBlobUrls[path];
+      const b64 = window.__GLB_FALLBACKS__ && window.__GLB_FALLBACKS__[path];
+      if (!b64) return null;
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
+      fallbackBlobUrls[path] = url;
+      return url;
+    }
+
+    function setViewerToDefault(viewer, path) {
+      const targetPath = path || viewer.dataset.defaultSrc || viewer.getAttribute('src');
+      if (!viewer.dataset.defaultSrc) viewer.dataset.defaultSrc = targetPath;
+      if (window.location.protocol === 'file:') {
+        const blobUrl = getFallbackBlobUrl(targetPath);
+        if (blobUrl) {
+          viewer.src = blobUrl;
+          return;
+        }
+      }
+      viewer.src = targetPath;
+    }
+
+    allViewers.forEach(viewer => {
+      const initialSrc = viewer.getAttribute('src');
+      viewer.dataset.defaultSrc = initialSrc;
+      viewer.addEventListener('error', () => {
+        const blobUrl = getFallbackBlobUrl(viewer.dataset.defaultSrc);
+        if (blobUrl && viewer.src !== blobUrl) {
+          viewer.src = blobUrl;
+        }
+      });
+      if (window.location.protocol === 'file:') {
+        setViewerToDefault(viewer, initialSrc);
+      }
+    });
+
+    const values = {organic:42.8, plastic:36.4, paper:27.1, residual:22.2};
+    const meta = {
+      organic:{label:'Organik',sample:'Kulit pisang',weight:.12,cls:'org'},
+      plastic:{label:'Plastik',sample:'Botol PET',weight:.18,cls:'pla'},
+      paper:{label:'Kertas/logam',sample:'Kardus',weight:.24,cls:'krt'},
+      residual:{label:'Residu',sample:'Bungkus multilayer',weight:.04,cls:'res'}
+    };
+    const records = [
+      {sample:'Botol PET',category:'Plastik',weight:.18},
+      {sample:'Kulit pisang',category:'Organik',weight:.12},
+      {sample:'Kardus',category:'Kertas/logam',weight:.24},
+      {sample:'Bungkus multilayer',category:'Residu',weight:.04}
+    ];
+    const fmt = n => n.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
+    function renderDashboard(){
+      const total = Object.values(values).reduce((a,b)=>a+b,0);
+      document.getElementById('totalWeight').textContent = fmt(total)+' kg';
+      document.getElementById('organicWeight').textContent = fmt(values.organic)+' kg';
+      document.getElementById('plasticWeight').textContent = fmt(values.plastic)+' kg';
+      document.getElementById('paperWeight').textContent = fmt(values.paper)+' kg';
+      document.getElementById('residualWeight').textContent = fmt(values.residual)+' kg';
+      const container = document.getElementById('categoryBars');
+      container.innerHTML = Object.keys(values).map(key => {
+        const pct = total ? values[key]/total*100 : 0;
+        return `<div class="bar-line"><span>${meta[key].label}</span><div class="bar-track"><div class="bar-fill ${meta[key].cls}" style="width:${pct.toFixed(1)}%"></div></div><span class="bar-value">${fmt(values[key])} kg</span></div>`;
+      }).join('');
+      document.getElementById('historyBody').innerHTML = records.slice(0,7).map(row=>`<tr><td>${row.sample}</td><td>${row.category}</td><td>${row.weight.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})} kg</td></tr>`).join('');
+      document.getElementById('historyCount').textContent = records.length+' catatan';
+    }
+    document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>{
+      const key=button.dataset.add, item=meta[key];
+      values[key]+=item.weight;
+      records.unshift({sample:item.sample,category:item.label,weight:item.weight});
+      renderDashboard();
+    }));
+
+    const flowGrid = document.getElementById('flowGrid');
+    if (flowGrid && 'IntersectionObserver' in window) {
+      const flowObs = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) {
+          flowGrid.classList.add('is-visible');
+          flowObs.disconnect();
+        }
+      }, { threshold: 0.2 });
+      flowObs.observe(flowGrid);
+    } else if (flowGrid) {
+      flowGrid.classList.add('is-visible');
+    }
+
+    const mainViewer = document.getElementById('mainViewer');
+    const resetViewBtn = document.getElementById('resetViewBtn');
+    const componentCards = Array.from(document.querySelectorAll('.component-card[data-orbit]'));
+    function resetViewerFocus() {
+      componentCards.forEach(c => c.classList.remove('is-active'));
+      if (mainViewer) {
+        mainViewer.cameraTarget = 'auto auto auto';
+        mainViewer.cameraOrbit = '25deg 72deg auto';
+        mainViewer.fieldOfView = '30deg';
+        mainViewer.autoRotate = true;
+      }
+      if (resetViewBtn) resetViewBtn.style.display = 'none';
+    }
+    componentCards.forEach(card => {
+      card.addEventListener('click', () => {
+        if (card.classList.contains('is-active')) {
+          resetViewerFocus();
+          return;
+        }
+        componentCards.forEach(c => c.classList.remove('is-active'));
+        card.classList.add('is-active');
+        if (mainViewer) {
+          mainViewer.autoRotate = false;
+          if (card.dataset.target) mainViewer.cameraTarget = card.dataset.target;
+          if (card.dataset.orbit) mainViewer.cameraOrbit = card.dataset.orbit;
+          if (card.dataset.fov) mainViewer.fieldOfView = card.dataset.fov;
+        }
+        if (resetViewBtn) resetViewBtn.style.display = 'inline-block';
+      });
+    });
+    if (resetViewBtn) resetViewBtn.addEventListener('click', resetViewerFocus);
+
+    const revealTargets = Array.from(document.querySelectorAll(
+      '.quickfacts .fact, .section-head, .viewer-card, .component-card, .dashboard-shell, .pyrolysis, .about-lead, .about-card, .footer'
+    ));
+    revealTargets.forEach(el => {
+      el.classList.add('reveal');
+      if (el.matches('.fact, .component-card, .about-card')) {
+        const siblings = Array.from(el.parentElement.children).filter(c => c.matches(el.tagName));
+        const idx = siblings.indexOf(el);
+        if (idx > 0) el.style.transitionDelay = (idx * 90) + 'ms';
+      }
+    });
+    if ('IntersectionObserver' in window) {
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+      revealTargets.forEach(el => revealObs.observe(el));
+    } else {
+      revealTargets.forEach(el => el.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>
