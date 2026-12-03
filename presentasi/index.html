@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#061712" />
+  <title>Presentasi SmartWaste | Smart City Kota Malang — Kelompok 18</title>
+  <link rel="icon" href="../assets/logo-3d.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" onerror="var s=document.createElement('script');s.type='module';s.src='https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js';document.head.appendChild(s);"></script>
+  <script src="../assets/models-fallback.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/shell.css" />
+  <link rel="stylesheet" href="./css/slides.css" />
+</head>
+<body data-chapter="cover">
+  <!-- Panggung 1920x1080 terskala otomatis agar layout selalu presisi di proyektor maupun layar laptop -->
+  <div id="frame" class="frame">
+    <main id="slides" class="slides"></main>
+
+    <!-- Spine bab & pintasan interaktif di sisi kiri -->
+    <nav id="spine" class="spine" aria-label="Bab dan slide"></nav>
+
+    <!-- Toolbar presentasi kanan atas -->
+    <div class="toolbar" role="toolbar" aria-label="Alat presentasi">
+      <button type="button" id="btn-overview" title="Semua slide (G)" aria-label="Semua slide">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button type="button" id="btn-script" aria-pressed="false" title="Naskah narasi presenter (T)" aria-label="Naskah narasi">
+        <svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/><path d="M15 19.5l4.5-4.5 1.5 1.5-4.5 4.5-2 .5z" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button type="button" id="btn-notes" aria-pressed="false" title="Catatan teknis & antisipasi tanya jawab (N)" aria-label="Catatan presenter">
+        <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>
+      </button>
+      <button type="button" id="btn-help" title="Pintasan keyboard (?)" aria-label="Pintasan keyboard">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7M12 17h.01"/></svg>
+      </button>
+      <button type="button" id="btn-fullscreen" title="Layar penuh (F)" aria-label="Layar penuh">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+
+    <!-- Navigasi tepi & penghitung slide -->
+    <button type="button" class="edge edge-prev" id="btn-prev" aria-label="Slide atau beat sebelumnya" title="Sebelumnya (← / Backspace)">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button type="button" class="edge edge-next" id="btn-next" aria-label="Slide atau beat berikutnya" title="Berikutnya (→ / Spasi)">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <span id="counter" class="counter">01 / 17</span>
+
+    <!-- Lembar catatan presenter dari bawah -->
+    <aside id="presenter-notes" class="sheet hidden" aria-label="Catatan presenter">
+      <header>
+        <h2 id="notes-title"></h2>
+        <button type="button" id="btn-close-notes" aria-label="Tutup catatan">&times;</button>
+      </header>
+      <div id="notes-content" class="sheet-body"></div>
+    </aside>
+
+    <!-- Kertas naskah narasi: lembar krem yang bisa digeser, diubah ukuran huruf, dan dibuka di jendela terpisah -->
+    <aside id="script-paper" class="paper hidden" aria-label="Naskah narasi"></aside>
+
+    <!-- Overview kisi semua slide -->
+    <section id="overview" class="overview hidden" aria-label="Semua slide">
+      <div class="overview-head">
+        <div>
+          <span class="overview-kicker">SMARTWASTE · KELOMPOK 18 · KOTA MALANG</span>
+          <h2>Peta Presentasi (16 Slide Utama + Referensi · 5 Bab)</h2>
+        </div>
+        <button type="button" id="btn-close-overview" aria-label="Tutup overview">&times;</button>
+      </div>
+      <div class="overview-grid"></div>
+    </section>
+
+    <!-- Modal pintasan keyboard -->
+    <div id="shortcuts-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Pintasan keyboard">
+      <div class="modal-card">
+        <header>
+          <h2>Pintasan Keyboard</h2>
+          <button type="button" id="btn-close-help" aria-label="Tutup pintasan">&times;</button>
+        </header>
+        <dl class="keys">
+          <dt><kbd>→</kbd><kbd>Spasi</kbd></dt><dd>Beat atau slide berikutnya</dd>
+          <dt><kbd>←</kbd><kbd>PgUp</kbd></dt><dd>Beat atau slide sebelumnya</dd>
+          <dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Lompat langsung ke Bab 1–5</dd>
+          <dt><kbd>G</kbd></dt><dd>Buka / tutup kisi semua slide</dd>
+          <dt><kbd>T</kbd></dt><dd>Kertas naskah narasi (bisa di-popout)</dd>
+          <dt><kbd>N</kbd></dt><dd>Catatan teknis &amp; antisipasi pertanyaan dosen</dd>
+          <dt><kbd>D</kbd></dt><dd>Lompat ke Showcase Prototype 3D &amp; Dashboard</dd>
+          <dt><kbd>F</kbd></dt><dd>Mode layar penuh (Fullscreen)</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Tutup semua panel & modal</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/engine.js"></script>
+  <script src="./js/slides-part1.js"></script>
+  <script src="./js/slides-part2.js"></script>
+  <script src="./js/slides-part3.js"></script>
+</body>
+</html>
