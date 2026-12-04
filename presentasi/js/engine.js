@@ -151,6 +151,245 @@
     viewer.src = target;
   }
 
+  /* ---------- Elemen Dekoratif Canva-Style untuk Semua Slide ---------- */
+  function buildSlideDecor(slideId, chapterId) {
+    const pal = {
+      cover: { a: '#6ee79a', b: '#fbbf24', c: '#2dd4bf' },
+      problem: { a: '#6ee79a', b: '#fb7185', c: '#fbbf24' },
+      akar: { a: '#38bdf8', b: '#fbbf24', c: '#a78bfa' },
+      framework: { a: '#6ee79a', b: '#38bdf8', c: '#fbbf24' },
+      solusi: { a: '#6ee79a', b: '#2dd4bf', c: '#38bdf8' },
+      impact: { a: '#6ee79a', b: '#fbbf24', c: '#2dd4bf' }
+    }[chapterId] || { a: '#6ee79a', b: '#38bdf8', c: '#fbbf24' };
+
+    const dots = (color, x0 = 16, y0 = 18, cols = 5, rows = 4) => {
+      let out = `<g fill="${color}" opacity="0.72">`;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          out += `<circle cx="${x0 + c * 28}" cy="${y0 + r * 28}" r="4.2"/>`;
+        }
+      }
+      return out + '</g>';
+    };
+
+    if (slideId === 'judul') {
+      return `
+        <div class="slide-decor" aria-hidden="true" style="z-index:2">
+          <svg style="position:absolute;top:42px;left:128px;width:180px;height:140px;opacity:0.78" viewBox="0 0 180 140" fill="none">
+            <path d="M14 92 L14 14 L112 14" stroke="#6ee79a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M30 74 L30 30 L88 30" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+            <path d="M138 22 L143 10 L148 22 L160 27 L148 32 L143 44 L138 32 L126 27 Z" fill="#fbbf24" opacity="0.88"/>
+          </svg>
+          <svg style="position:absolute;bottom:42px;right:128px;width:190px;height:140px;opacity:0.78" viewBox="0 0 190 140" fill="none">
+            <path d="M176 48 L176 126 L78 126" stroke="#6ee79a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M160 66 L160 110 L102 110" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+            <circle cx="52" cy="116" r="5" fill="#6ee79a"/>
+            <circle cx="32" cy="102" r="3.5" fill="#fbbf24"/>
+          </svg>
+        </div>`;
+    }
+
+    const variantMap = {
+      kesenjangan: 'flow',
+      dampak: 'radar',
+      iceberg: 'layers',
+      fishbone: 'hex',
+      jembatan: 'layers',
+      pilar: 'hex',
+      stakeholder: 'constellation',
+      ahp: 'radar',
+      'solusi-utama': 'tech',
+      arsitektur: 'flow',
+      workflow: 'tech',
+      prototype: 'tech',
+      penutup: 'celebrate',
+      referensi: 'celebrate'
+    };
+    const v = variantMap[slideId] || 'tech';
+
+    if (v === 'flow') {
+      return `
+        <div class="slide-decor" aria-hidden="true">
+          <svg class="decor-float-slow" style="position:absolute;top:-34px;right:-24px;width:440px;height:400px;opacity:0.86" viewBox="0 0 440 400" fill="none">
+            <circle cx="310" cy="128" r="158" stroke="${pal.a}" stroke-width="2.8" stroke-dasharray="10 12" opacity="0.62" class="decor-spin-slow"/>
+            <path d="M178 96 L218 128 L178 160" stroke="${pal.b}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+            <path d="M214 96 L254 128 L214 160" stroke="${pal.c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+            <path d="M250 96 L290 128 L250 160" stroke="${pal.a}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
+            <circle cx="352" cy="238" r="7" fill="${pal.a}" opacity="0.82"/>
+            <circle cx="378" cy="216" r="4.5" fill="${pal.c}" opacity="0.82"/>
+            <path d="M138 112 L143 100 L148 112 L160 117 L148 122 L143 134 L138 122 L126 117 Z" fill="${pal.c}" opacity="0.88"/>
+          </svg>
+          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:260px;height:210px;opacity:0.86" viewBox="0 0 260 210" fill="none">
+            ${dots(pal.a, 16, 18, 5, 3)}
+            <path d="M14 114 L14 196 L124 196" stroke="${pal.b}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+            <path d="M32 132 L32 180 L98 180" stroke="${pal.c}" stroke-width="2.8" stroke-linecap="round" opacity="0.78"/>
+          </svg>
+          <svg style="position:absolute;bottom:-16px;right:150px;width:540px;height:140px;opacity:0.65" viewBox="0 0 540 140" fill="none">
+            <path d="M12 118 Q140 30 272 86 T528 42" stroke="${pal.a}" stroke-width="3" stroke-dasharray="9 9"/>
+            <path d="M40 134 Q168 58 302 104 T532 72" stroke="${pal.b}" stroke-width="2.4" opacity="0.82"/>
+            <circle cx="272" cy="86" r="6" fill="${pal.a}"/>
+            <circle cx="422" cy="72" r="4.5" fill="${pal.c}"/>
+          </svg>
+        </div>`;
+    }
+
+    if (v === 'radar') {
+      return `
+        <div class="slide-decor" aria-hidden="true">
+          <svg class="decor-float-slow" style="position:absolute;top:-40px;right:-30px;width:450px;height:440px;opacity:0.86" viewBox="0 0 450 440" fill="none">
+            <circle cx="312" cy="132" r="172" stroke="${pal.b}" stroke-width="2.8" stroke-dasharray="12 10" opacity="0.65" class="decor-spin-slow"/>
+            <circle cx="312" cy="132" r="122" stroke="${pal.a}" stroke-width="2.2" opacity="0.52"/>
+            <circle cx="312" cy="132" r="72" stroke="${pal.c}" stroke-width="2" stroke-dasharray="6 8" opacity="0.6"/>
+            <path d="M266 178 C272 118, 326 88, 386 92 C372 150, 324 188, 266 178 Z" fill="${pal.a}" fill-opacity="0.24" stroke="${pal.a}" stroke-width="2.6"/>
+            <path d="M266 178 Q320 136 372 100" stroke="#c8f7d9" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="152" cy="116" r="6.5" fill="${pal.b}" opacity="0.88"/>
+            <path d="M180 78 L185 66 L190 78 L202 83 L190 88 L185 100 L180 88 L168 83 Z" fill="${pal.c}" opacity="0.88"/>
+          </svg>
+          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:250px;height:210px;opacity:0.88" viewBox="0 0 250 210" fill="none">
+            ${dots(pal.c, 18, 16, 4, 4)}
+            <path d="M14 128 L14 198 L116 198" stroke="${pal.a}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 146 L32 182 L92 182" stroke="${pal.b}" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+          </svg>
+          <svg style="position:absolute;bottom:-18px;right:156px;width:540px;height:130px;opacity:0.65" viewBox="0 0 540 130" fill="none">
+            <path d="M18 112 Q180 28 330 84 T528 50" stroke="${pal.b}" stroke-width="2.8" stroke-dasharray="8 8"/>
+            <path d="M46 124 Q205 56 355 98 T530 78" stroke="${pal.a}" stroke-width="2.4" opacity="0.82"/>
+            <circle cx="330" cy="84" r="6" fill="${pal.c}"/>
+          </svg>
+        </div>`;
+    }
+
+    if (v === 'layers') {
+      return `
+        <div class="slide-decor" aria-hidden="true">
+          <svg class="decor-float-slow" style="position:absolute;top:-36px;right:-26px;width:460px;height:420px;opacity:0.88" viewBox="0 0 460 420" fill="none">
+            <circle cx="286" cy="130" r="118" stroke="${pal.a}" stroke-width="3" stroke-dasharray="10 10" opacity="0.72" class="decor-spin-slow"/>
+            <circle cx="348" cy="158" r="102" stroke="${pal.c}" stroke-width="2.6" opacity="0.62"/>
+            <circle cx="286" cy="130" r="64" stroke="${pal.b}" stroke-width="2" opacity="0.52"/>
+            <path d="M146 96 L152 82 L158 96 L172 102 L158 108 L152 122 L146 108 L132 102 Z" fill="${pal.b}" opacity="0.9"/>
+            <circle cx="192" cy="144" r="5.5" fill="${pal.a}" opacity="0.86"/>
+            <circle cx="366" cy="276" r="6.5" fill="${pal.c}" opacity="0.82"/>
+          </svg>
+          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:260px;height:210px;opacity:0.88" viewBox="0 0 260 210" fill="none">
+            ${dots(pal.a, 18, 20, 4, 4)}
+            <path d="M14 120 L14 198 L120 198" stroke="${pal.c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M30 138 L30 182 L94 182" stroke="${pal.b}" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+          </svg>
+          <svg style="position:absolute;bottom:-16px;right:150px;width:580px;height:144px;opacity:0.68" viewBox="0 0 580 144" fill="none">
+            <path d="M12 120 Q150 32 292 88 T568 44" stroke="${pal.a}" stroke-width="3" stroke-dasharray="9 9"/>
+            <path d="M38 134 Q176 58 318 106 T572 74" stroke="${pal.c}" stroke-width="2.4" opacity="0.85"/>
+            <circle cx="292" cy="88" r="6" fill="${pal.b}"/>
+          </svg>
+        </div>`;
+    }
+
+    if (v === 'hex') {
+      return `
+        <div class="slide-decor" aria-hidden="true">
+          <svg class="decor-float-slow" style="position:absolute;top:-32px;right:-24px;width:450px;height:420px;opacity:0.88" viewBox="0 0 450 420" fill="none">
+            <polygon points="318,46 376,79 376,145 318,178 260,145 260,79" stroke="${pal.a}" stroke-width="3" fill="${pal.a}" fill-opacity="0.1"/>
+            <polygon points="260,145 318,178 318,244 260,277 202,244 202,178" stroke="${pal.b}" stroke-width="2.6" fill="${pal.b}" fill-opacity="0.08"/>
+            <polygon points="376,145 434,178 434,244 376,277 318,244 318,178" stroke="${pal.c}" stroke-width="2.4" stroke-dasharray="7 7" opacity="0.82"/>
+            <circle cx="318" cy="46" r="6" fill="${pal.a}"/>
+            <circle cx="260" cy="145" r="6" fill="${pal.b}"/>
+            <circle cx="376" cy="145" r="6" fill="${pal.c}"/>
+            <path d="M158 96 L163 84 L168 96 L180 101 L168 106 L163 118 L158 106 L146 101 Z" fill="${pal.c}" opacity="0.9"/>
+          </svg>
+          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:260px;height:210px;opacity:0.88" viewBox="0 0 260 210" fill="none">
+            ${dots(pal.a, 18, 18, 5, 3)}
+            <path d="M14 118 L14 198 L122 198" stroke="${pal.b}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M30 136 L30 182 L94 182" stroke="${pal.c}" stroke-width="2.8" stroke-linecap="round" opacity="0.8"/>
+          </svg>
+          <svg style="position:absolute;bottom:-14px;right:154px;width:540px;height:130px;opacity:0.65" viewBox="0 0 540 130" fill="none">
+            <path d="M14 112 Q150 30 286 84 T528 48" stroke="${pal.a}" stroke-width="3" stroke-dasharray="8 9"/>
+            <path d="M46 124 Q182 58 318 100 T532 76" stroke="${pal.b}" stroke-width="2.4" opacity="0.82"/>
+            <circle cx="286" cy="84" r="6" fill="${pal.a}"/>
+            <circle cx="430" cy="70" r="4.5" fill="${pal.c}"/>
+          </svg>
+        </div>`;
+    }
+
+    if (v === 'constellation') {
+      return `
+        <div class="slide-decor" aria-hidden="true">
+          <svg class="decor-float-slow" style="position:absolute;top:-28px;right:-18px;width:450px;height:400px;opacity:0.88" viewBox="0 0 450 400" fill="none">
+            <line x1="196" y1="98" x2="318" y2="76" stroke="${pal.a}" stroke-width="2.4" stroke-dasharray="7 7" opacity="0.78"/>
+            <line x1="318" y1="76" x2="378" y2="188" stroke="${pal.b}" stroke-width="2.4" stroke-dasharray="7 7" opacity="0.78"/>
+            <line x1="196" y1="98" x2="262" y2="212" stroke="${pal.c}" stroke-width="2.4" stroke-dasharray="7 7" opacity="0.78"/>
+            <line x1="262" y1="212" x2="378" y2="188" stroke="${pal.a}" stroke-width="2.4" opacity="0.72"/>
+            <line x1="318" y1="76" x2="262" y2="212" stroke="${pal.a}" stroke-width="2" opacity="0.5"/>
+            <circle cx="318" cy="76" r="18" fill="${pal.a}" fill-opacity="0.22" stroke="${pal.a}" stroke-width="3"/>
+            <circle cx="196" cy="98" r="13" fill="${pal.b}" fill-opacity="0.22" stroke="${pal.b}" stroke-width="2.6"/>
+            <circle cx="262" cy="212" r="15" fill="${pal.c}" fill-opacity="0.22" stroke="${pal.c}" stroke-width="2.6"/>
+            <circle cx="378" cy="188" r="14" fill="${pal.a}" fill-opacity="0.22" stroke="${pal.a}" stroke-width="2.6"/>
+            <circle cx="318" cy="76" r="5" fill="#fff"/>
+            <circle cx="262" cy="212" r="4" fill="#fff"/>
+          </svg>
+          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:250px;height:210px;opacity:0.88" viewBox="0 0 250 210" fill="none">
+            ${dots(pal.b, 18, 18, 4, 4)}
+            <path d="M14 122 L14 198 L120 198" stroke="${pal.a}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M30 140 L30 182 L94 182" stroke="${pal.c}" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+          </svg>
+          <svg style="position:absolute;bottom:-18px;right:152px;width:540px;height:132px;opacity:0.65" viewBox="0 0 540 132" fill="none">
+            <path d="M16 116 Q160 28 302 86 T530 48" stroke="${pal.a}" stroke-width="3" stroke-dasharray="9 9"/>
+            <path d="M44 128 Q188 54 330 102 T534 74" stroke="${pal.c}" stroke-width="2.4" opacity="0.82"/>
+            <circle cx="302" cy="86" r="6" fill="${pal.b}"/>
+          </svg>
+        </div>`;
+    }
+
+    if (v === 'celebrate') {
+      return `
+        <div class="slide-decor" aria-hidden="true">
+          <svg class="decor-float-slow" style="position:absolute;top:-42px;right:-28px;width:470px;height:440px;opacity:0.9" viewBox="0 0 470 440" fill="none">
+            <circle cx="322" cy="134" r="176" stroke="${pal.a}" stroke-width="3" stroke-dasharray="10 12" opacity="0.68" class="decor-spin-slow"/>
+            <circle cx="322" cy="134" r="126" stroke="${pal.b}" stroke-width="2.2" opacity="0.52"/>
+            <path d="M262 190 C268 122, 328 84, 396 88 C380 156, 326 200, 262 190 Z" fill="${pal.a}" fill-opacity="0.28" stroke="${pal.a}" stroke-width="2.8"/>
+            <path d="M262 190 Q324 142 380 98" stroke="#d1fae5" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M236 164 C216 116, 240 68, 286 52 C292 104, 272 148, 236 164 Z" fill="${pal.c}" fill-opacity="0.22" stroke="${pal.c}" stroke-width="2.4"/>
+            <path d="M150 106 L156 90 L162 106 L178 112 L162 118 L156 134 L150 118 L134 112 Z" fill="${pal.b}" opacity="0.94"/>
+            <path d="M198 68 L202 58 L206 68 L216 72 L206 76 L202 86 L198 76 L188 72 Z" fill="${pal.a}" opacity="0.88"/>
+            <circle cx="372" cy="274" r="7" fill="${pal.b}" opacity="0.86"/>
+          </svg>
+          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:260px;height:210px;opacity:0.9" viewBox="0 0 260 210" fill="none">
+            ${dots(pal.a, 16, 18, 5, 4)}
+            <path d="M14 126 L14 200 L122 200" stroke="${pal.b}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M30 144 L30 184 L96 184" stroke="${pal.a}" stroke-width="2.8" stroke-linecap="round" opacity="0.84"/>
+          </svg>
+          <svg style="position:absolute;bottom:-16px;right:150px;width:580px;height:144px;opacity:0.7" viewBox="0 0 580 144" fill="none">
+            <path d="M12 124 Q154 28 296 86 T568 42" stroke="${pal.a}" stroke-width="3" stroke-dasharray="9 9"/>
+            <path d="M38 136 Q180 56 322 104 T572 72" stroke="${pal.b}" stroke-width="2.5" opacity="0.86"/>
+            <circle cx="296" cy="86" r="6.5" fill="${pal.b}"/>
+            <circle cx="452" cy="76" r="5" fill="${pal.a}"/>
+          </svg>
+        </div>`;
+    }
+
+    /* Default: 'tech' (Slides 11, 13, 14) */
+    return `
+      <div class="slide-decor" aria-hidden="true">
+        <svg class="decor-float-slow" style="position:absolute;top:-38px;right:-28px;width:455px;height:430px;opacity:0.88" viewBox="0 0 455 430" fill="none">
+          <circle cx="316" cy="134" r="168" stroke="${pal.a}" stroke-width="3.2" stroke-dasharray="22 14 6 14" opacity="0.72" class="decor-spin-slow"/>
+          <circle cx="316" cy="134" r="118" stroke="${pal.c}" stroke-width="2.2" opacity="0.54"/>
+          <path d="M262 184 C268 122, 326 88, 388 92 C372 152, 324 194, 262 184 Z" fill="${pal.a}" fill-opacity="0.24" stroke="${pal.a}" stroke-width="2.8"/>
+          <path d="M262 184 Q320 140 374 100" stroke="#c6f7da" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M148 92 L148 64 L176 64" stroke="${pal.c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.86"/>
+          <path d="M154 128 L159 116 L164 128 L176 133 L164 138 L159 150 L154 138 L142 133 Z" fill="#fbbf24" opacity="0.9"/>
+          <circle cx="366" cy="268" r="6.5" fill="${pal.b}" opacity="0.86"/>
+        </svg>
+        <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:260px;height:210px;opacity:0.88" viewBox="0 0 260 210" fill="none">
+          ${dots(pal.a, 16, 18, 5, 3)}
+          <path d="M14 118 L14 198 L122 198" stroke="${pal.b}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M30 136 L30 182 L94 182" stroke="${pal.c}" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+        </svg>
+        <svg style="position:absolute;bottom:-16px;right:150px;width:560px;height:142px;opacity:0.68" viewBox="0 0 560 142" fill="none">
+          <path d="M14 120 Q150 28 288 86 T550 44" stroke="${pal.a}" stroke-width="3" stroke-dasharray="9 9"/>
+          <path d="M40 134 Q176 54 314 104 T554 74" stroke="${pal.c}" stroke-width="2.4" opacity="0.85"/>
+          <circle cx="288" cy="86" r="6" fill="${pal.a}"/>
+          <circle cx="436" cy="72" r="4.5" fill="${pal.b}"/>
+        </svg>
+      </div>`;
+  }
+
   /* ---------- Helper Plate Judul + Indikator Beat ---------- */
   function plateHtml({ tag, title, sub = '', beats = 1, beat = 0, center = false }) {
     const dots =
@@ -661,6 +900,9 @@
           this.hooks = Object.assign({}, this.hooks, h);
         }
       });
+      if (!el.querySelector('.slide-decor')) {
+        el.insertAdjacentHTML('afterbegin', buildSlideDecor(slide.id, slide.chapter.id));
+      }
       if (typeof result === 'function') this.cleanup = result;
       if (atEnd && this.beatsOf(slide) > 1) this.setBeat(this.beatsOf(slide) - 1);
 

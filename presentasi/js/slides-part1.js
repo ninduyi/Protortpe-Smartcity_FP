@@ -24,7 +24,10 @@
       <p>Tekankan sejak awal: <b>SmartWaste bukan sekadar tempat sampah pintar</b>, melainkan intervensi Smart City yang menghubungkan perangkat, data, pengambilan keputusan pemerintah, partisipasi masyarakat, dan pengolahan plastik menjadi sumber daya.</p>`,
     mount(container, ctx) {
       container.innerHTML = `
-        <canvas class="cv" id="heroCanvas" width="1920" height="1080"></canvas>
+        <div class="hero-bg-malang" aria-hidden="true">
+          <img src="./assets/bg-malang-cover.jpg" alt="" />
+        </div>
+        <canvas class="cv" id="heroCanvas" width="1920" height="1080" style="z-index:1"></canvas>
         <div class="hero-wrap">
           <div class="hero-center rise">
             <span class="hero-kicker">Mata Kuliah Smart City · Kelompok 18 · Kota Malang</span>
@@ -34,9 +37,18 @@
             </div>
             <h2 class="hero-title">Sistem Pemilahan Sampah Berbasis Kamera dan Penimbangan Digital untuk Mendukung <em>Pengolahan Plastik Menjadi Minyak Pirolisis</em> di TPS3R Kota Malang</h2>
             <div class="hero-team">
-              <div class="member-item"><b>Jofanka Al-kautsar Pangestu Abady</b><span>5027241107</span></div>
-              <div class="member-item"><b>Nisrina Bilqis</b><span>5027241054</span></div>
-              <div class="member-item"><b>Nabilah Anindya Paramesti</b><span>5027241006</span></div>
+              <div class="member-item">
+                <img class="member-avatar" src="./assets/member-jofanka.jpg" alt="Jofanka Al-kautsar Pangestu Abady" style="object-position:50% 30%" />
+                <div><b>Jofanka Al-kautsar Pangestu Abady</b><span>5027241107</span></div>
+              </div>
+              <div class="member-item">
+                <img class="member-avatar" src="./assets/member-nisrina.jpg" alt="Nisrina Bilqis" style="object-position:48% 42%" />
+                <div><b>Nisrina Bilqis</b><span>5027241054</span></div>
+              </div>
+              <div class="member-item">
+                <img class="member-avatar" src="./assets/member-nabilah.jpg" alt="Nabilah Anindya Paramesti" style="object-position:50% 38%" />
+                <div><b>Nabilah Anindya Paramesti</b><span>5027241006</span></div>
+              </div>
             </div>
           </div>
         </div>`;
@@ -82,6 +94,45 @@
       <p><b>Antisipasi pertanyaan dosen (98,68% vs 34,15%):</b> rilis Pemkot mencakup seluruh sampah yang terangkut termasuk yang masuk TPA, sedangkan 34,15% KLH mengukur pengelolaan <b>di hulu sebelum sampai ke TPA</b>.</p>`,
     mount(container) {
       container.innerHTML = `
+        <!-- Elemen Dekoratif Slide 2 -->
+        <div class="slide-decor" aria-hidden="true">
+          <!-- Aksen sudut kanan atas: cincin geometris tegas + daun botani & bintang kecil -->
+          <svg class="decor-float-slow" style="position:absolute;top:-44px;right:-32px;width:460px;height:460px;opacity:0.88" viewBox="0 0 460 460" fill="none">
+            <circle cx="315" cy="135" r="175" stroke="#6ee79a" stroke-width="3" stroke-dasharray="10 12" opacity="0.68" class="decor-spin-slow"/>
+            <circle cx="315" cy="135" r="126" stroke="#6ee79a" stroke-width="2" opacity="0.45"/>
+            <circle cx="315" cy="135" r="88" fill="url(#s2Glow)" opacity="0.45"/>
+            <path d="M262 188 C268 122, 326 88, 392 92 C376 156, 326 198, 262 188 Z" fill="#6ee79a" fill-opacity="0.26" stroke="#6ee79a" stroke-width="2.8"/>
+            <path d="M262 188 Q322 142 376 102" stroke="#b9f6cc" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M148 110 L154 96 L160 110 L174 116 L160 122 L154 136 L148 122 L134 116 Z" fill="#fbbf24" opacity="0.88"/>
+            <circle cx="192" cy="86" r="6" fill="#fb7185" opacity="0.88"/>
+            <circle cx="364" cy="272" r="7" fill="#6ee79a" opacity="0.82"/>
+            <circle cx="388" cy="248" r="4" fill="#fbbf24" opacity="0.8"/>
+            <defs>
+              <radialGradient id="s2Glow"><stop offset="0%" stop-color="#6ee79a"/><stop offset="100%" stop-color="#6ee79a" stop-opacity="0"/></radialGradient>
+            </defs>
+          </svg>
+
+          <!-- Aksen sudut kiri bawah: dot grid tegas & siku coral-amber di pinggir kolase berita -->
+          <svg class="decor-float" style="position:absolute;bottom:42px;left:104px;width:270px;height:220px;opacity:0.9" viewBox="0 0 270 220" fill="none">
+            <g fill="#6ee79a" opacity="0.72">
+              <circle cx="16" cy="18" r="4.2"/><circle cx="44" cy="18" r="4.2"/><circle cx="72" cy="18" r="4.2"/><circle cx="100" cy="18" r="4.2"/><circle cx="128" cy="18" r="4.2"/>
+              <circle cx="16" cy="46" r="4.2"/><circle cx="44" cy="46" r="4.2"/><circle cx="72" cy="46" r="4.2"/><circle cx="100" cy="46" r="4.2"/><circle cx="128" cy="46" r="4.2"/>
+              <circle cx="16" cy="74" r="4.2"/><circle cx="44" cy="74" r="4.2"/><circle cx="72" cy="74" r="4.2"/><circle cx="100" cy="74" r="4.2"/><circle cx="128" cy="74" r="4.2"/>
+              <circle cx="16" cy="102" r="4.2"/><circle cx="44" cy="102" r="4.2"/><circle cx="72" cy="102" r="4.2"/><circle cx="100" cy="102" r="4.2"/><circle cx="128" cy="102" r="4.2"/>
+            </g>
+            <path d="M12 126 L12 204 L118 204" stroke="#fb7185" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+            <path d="M28 144 L28 188 L96 188" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+          </svg>
+
+          <!-- Aksen kanan bawah: gelombang topografi & titik aksen -->
+          <svg style="position:absolute;bottom:-18px;right:150px;width:580px;height:150px;opacity:0.68" viewBox="0 0 580 150" fill="none">
+            <path d="M10 126 Q145 28 290 88 T570 46" stroke="#6ee79a" stroke-width="3" stroke-dasharray="9 9"/>
+            <path d="M36 140 Q180 54 325 106 T575 74" stroke="#fb7185" stroke-width="2.4" opacity="0.85"/>
+            <circle cx="290" cy="88" r="6" fill="#6ee79a"/>
+            <circle cx="445" cy="80" r="4.5" fill="#fbbf24"/>
+          </svg>
+        </div>
+
         ${plateHtml({
         tag: '01 · Permasalahan Utama',
         title: 'Timbulan Sampah Naik, Pengelolaan Hulu Masih Rendah'
@@ -89,9 +140,8 @@
         <div class="stage-body">
           <div style="display:grid;grid-template-columns:1.06fr 0.94fr;gap:52px;flex:1;align-items:center" class="rise">
             <!-- Kiri: Bukti Pemberitaan Besar Tanpa Frame -->
-            <div style="display:flex;flex-direction:column;gap:12px">
+            <div>
               <img class="news-clip" src="./assets/berita-tpa-malang.jpg" alt="Kumpulan berita krisis TPA Supit Urang Malang: antrean truk, kebakaran 14 ha, dan proyeksi sisa 3 tahun" />
-              <div class="foot-caption" style="font-size:15px">Sumber: detikcom, Sustainable Waste Indonesia, TIMES Malang, DLH &amp; KLH.</div>
             </div>
 
             <!-- Kanan: 2 Kalimat Besar + Grafik Perbandingan + Angka Kunci -->
@@ -102,16 +152,22 @@
 
               <div style="display:grid;grid-template-columns:1.08fr 0.92fr;gap:32px;align-items:end;padding-top:20px;border-top:1px solid rgba(110,231,154,0.18)">
                 <div>
-                  <span class="eyebrow muted" style="font-size:15px">Timbulan Harian (Ton/Hari)</span>
-                  <div class="vbar-chart" style="height:245px;gap:48px;margin-top:10px;padding:12px 8px 10px">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+                    <span class="eyebrow muted" style="font-size:15px">Timbulan Harian (Ton/Hari)</span>
+                    <span style="display:inline-flex;align-items:center;gap:4px;font-size:16px;font-weight:700;color:var(--coral);white-space:nowrap">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                      +9,4%
+                    </span>
+                  </div>
+                  <div class="vbar-chart" style="height:240px;gap:48px;padding:12px 8px 10px">
                     <div class="vbar-col" style="width:136px">
                       <span class="vbar-num" style="font-size:30px;color:var(--amber)">731,29</span>
-                      <div class="vbar-body" style="height:134px;background:linear-gradient(180deg,#fbbf24,#92400e)"></div>
+                      <div class="vbar-body vbar-grow" style="height:128px;background:linear-gradient(180deg,#fbbf24,#92400e)"></div>
                       <span class="vbar-year" style="font-size:17px">2024 (DLH)</span>
                     </div>
                     <div class="vbar-col" style="width:136px">
                       <span class="vbar-num" style="font-size:30px;color:var(--coral)">±800</span>
-                      <div class="vbar-body" style="height:164px;background:linear-gradient(180deg,#fb7185,#be123c)"></div>
+                      <div class="vbar-body vbar-grow" style="height:156px;animation-delay:140ms;background:linear-gradient(180deg,#fb7185,#be123c)"></div>
                       <span class="vbar-year" style="font-size:17px">2025 (KLH)</span>
                     </div>
                   </div>
@@ -119,12 +175,21 @@
 
                 <div style="display:grid;gap:22px;padding-bottom:6px">
                   <div>
-                    <span class="eyebrow" style="font-size:15px">Pengelolaan Hulu</span>
+                    <span class="eyebrow stat-head-ico" style="font-size:15px">
+                      <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                      Pengelolaan Hulu
+                    </span>
                     <div class="stat-num" style="font-size:54px;color:var(--mint);margin-top:4px">34,15%</div>
-                    <div class="stat-desc" style="font-size:17px">Baru sebagian kecil di TPS3R &amp; bank sampah.</div>
+                    <div class="mini-meter" aria-hidden="true">
+                      <div class="mini-meter-fill" style="width:34.15%;background:linear-gradient(90deg,#146348,#6ee79a)"></div>
+                    </div>
+                    <div class="stat-desc" style="font-size:17px;margin-top:6px">Baru sebagian kecil di TPS3R &amp; bank sampah.</div>
                   </div>
                   <div>
-                    <span class="eyebrow coral" style="font-size:15px">Proyeksi Overload</span>
+                    <span class="eyebrow coral stat-head-ico" style="font-size:15px">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      Proyeksi Overload
+                    </span>
                     <div class="stat-num" style="font-size:54px;color:var(--coral);margin-top:4px">2,5–3<em>th</em></div>
                     <div class="stat-desc" style="font-size:17px">Sisa tampung TPA tanpa intervensi hulu.</div>
                   </div>
@@ -175,15 +240,14 @@
           </div>
 
           <div style="display:grid;grid-template-columns:0.66fr 1.34fr;gap:48px;flex:1;align-items:center" class="rise">
-            <div style="display:flex;flex-direction:column;gap:20px">
+            <div>
               <p style="margin:0;font-size:23px;font-weight:300;line-height:1.6;color:#eaf5ee">
                 Persoalan utama Kota Malang bukan sekadar kenaikan volume, melainkan <b style="font-weight:700;color:var(--coral)">ketergantungan 64,69% sampah pada TPA</b> sementara fasilitas hulu masih sangat terbatas (<b style="font-weight:700;color:var(--sky)">3 TPS3R untuk 55 kelurahan</b>). Akibatnya, kapasitas pemilahan dan pengolahan dari sumber belum mampu menahan laju beban menuju TPA Supit Urang.
               </p>
-              <div class="foot-caption">Sumber: Data KLH dalam proposal (2025) &amp; Jurnal PURE Universitas Brawijaya (2024).</div>
             </div>
 
             <div>
-              <img src="./assets/alur-sampah-malang.svg" alt="Diagram alur pengelolaan sampah Kota Malang hulu vs hilir" style="width:100%;max-height:430px;display:block;object-fit:contain" />
+              <img src="./assets/alur-sampah-malang.jpg" alt="Diagram alur pengelolaan sampah Kota Malang hulu vs hilir" style="width:100%;max-height:450px;display:block;object-fit:contain;border-radius:14px;box-shadow:0 20px 50px rgba(2,10,7,0.42)" />
             </div>
           </div>
         </div>`;
@@ -254,25 +318,20 @@
         sub: ''
       })}
         <div class="stage-body">
-          <div style="display:grid;grid-template-columns:0.78fr 1.22fr;gap:56px;flex:1;align-items:center" class="rise">
-            <!-- Ilustrasi Gunung Es (4 Lapisan) -->
-            <svg viewBox="0 0 540 580" style="width:100%;height:100%;max-height:560px" font-family="Poppins, sans-serif">
-              <path d="M 0 162 Q 68 150 135 162 T 270 162 T 405 162 T 540 162" fill="none" stroke="#38bdf8" stroke-width="3"/>
-              <text x="530" y="146" fill="#38bdf8" font-size="13.5" font-weight="600" text-anchor="end">TERLIHAT DI PERMUKAAN</text>
-              <text x="530" y="188" fill="#9ec0ae" font-size="13.5" font-weight="500" text-anchor="end">AKAR DI BAWAH PERMUKAAN</text>
-
-              <polygon points="270,22 350,154 190,154" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/>
-              <text x="270" y="120" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">1. EVENT</text>
-
-              <polygon points="184,174 356,174 404,288 136,288" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="2"/>
-              <text x="270" y="240" fill="#fbbf24" font-size="20" font-weight="700" text-anchor="middle">2. PATTERN</text>
-
-              <polygon points="132,302 408,302 456,428 84,428" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="2"/>
-              <text x="270" y="374" fill="#fb7185" font-size="20" font-weight="700" text-anchor="middle">3. STRUCTURE</text>
-
-              <polygon points="88,442 452,442 380,558 160,558" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="2"/>
-              <text x="270" y="508" fill="#c4b5fd" font-size="19" font-weight="700" text-anchor="middle">4. MENTAL MODEL</text>
-            </svg>
+          <div style="display:grid;grid-template-columns:0.82fr 1.18fr;gap:54px;flex:1;align-items:center" class="rise">
+            <!-- Kiri: Foto Gunung Es Permukaan & Bawah Air Tanpa Frame -->
+            <div style="position:relative;height:560px;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(2,10,7,0.52)">
+              <img
+                src="./assets/iceberg-model.jpg"
+                alt="Gunung es di permukaan dan bawah air (Iceberg Model)"
+                style="width:100%;height:100%;object-fit:cover;object-position:52% 48%;display:block"
+              />
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(4,16,12,0.06) 0%, rgba(4,16,12,0.12) 45%, rgba(4,16,12,0.45) 100%);pointer-events:none"></div>
+              <div style="position:absolute;top:16%;left:20px;font-size:15px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#ffffff;text-shadow:0 2px 10px rgba(0,0,0,0.85)">1 · Event</div>
+              <div style="position:absolute;top:41%;left:20px;font-size:15px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fde68a;text-shadow:0 2px 10px rgba(0,0,0,0.9)">2 · Pattern</div>
+              <div style="position:absolute;top:63%;left:20px;font-size:15px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fda4af;text-shadow:0 2px 10px rgba(0,0,0,0.9)">3 · Structure</div>
+              <div style="position:absolute;top:84%;left:20px;font-size:15px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#ddd6fe;text-shadow:0 2px 10px rgba(0,0,0,0.9)">4 · Mental Model</div>
+            </div>
 
             <!-- Kanan: Kalimat Pembuka Terpisah + 4 Lapisan Bahasa Sederhana -->
             <div style="display:flex;flex-direction:column;justify-content:center;gap:26px">
@@ -319,50 +378,12 @@
       })}
         <div class="stage-body">
           <p class="slide-lead rise" style="font-size:23px;color:#eaf5ee">Enam faktor saling berkaitan di balik beban TPA, dengan titik tekan utama pada <b style="font-weight:700;color:var(--coral)">Process</b> yang linear serta <b style="font-weight:700;color:var(--coral)">Policy &amp; Governance</b> di hilir.</p>
-          <div class="rise" style="flex:1;display:flex;align-items:center">
-            <svg viewBox="0 0 1660 440" style="width:100%;height:100%;max-height:420px" font-family="Poppins, sans-serif">
-              <!-- Spine -->
-              <line x1="20" y1="220" x2="1310" y2="220" stroke="#6ee79a" stroke-width="4.5"/>
-              <polygon points="1310,209 1336,220 1310,231" fill="#6ee79a"/>
-
-              <!-- Effect Head -->
-              <rect x="1346" y="148" width="304" height="144" rx="22" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="2.5"/>
-              <text x="1498" y="194" fill="#fda4af" font-size="15" font-weight="700" text-anchor="middle">MASALAH UTAMA</text>
-              <text x="1498" y="232" fill="#fff" font-size="25" font-weight="800" text-anchor="middle">Tekanan Beban</text>
-              <text x="1498" y="264" fill="#fff" font-size="25" font-weight="800" text-anchor="middle">TPA Supit Urang</text>
-
-              <!-- Top 3 Bones -->
-              <line x1="255" y1="114" x2="340" y2="220" stroke="rgba(158,192,174,0.55)" stroke-width="2.5"/>
-              <text x="20" y="38" fill="#6ee79a" font-size="17" font-weight="700">PEOPLE</text>
-              <text x="20" y="72" fill="#eef7f1" font-size="20" font-weight="400">Kesadaran masyarakat memilah</text>
-              <text x="20" y="100" fill="#eef7f1" font-size="20" font-weight="400">sampah masih rendah</text>
-
-              <line x1="685" y1="114" x2="770" y2="220" stroke="#fb7185" stroke-width="4"/>
-              <text x="455" y="38" fill="#fb7185" font-size="17" font-weight="800">★ PROCESS (UTAMA)</text>
-              <text x="455" y="72" fill="#fff" font-size="20.5" font-weight="600">Pola kumpul–angkut–buang</text>
-              <text x="455" y="100" fill="#fff" font-size="20.5" font-weight="600">masih dominan di hulu</text>
-
-              <line x1="1110" y1="114" x2="1195" y2="220" stroke="rgba(158,192,174,0.55)" stroke-width="2.5"/>
-              <text x="890" y="38" fill="#38bdf8" font-size="17" font-weight="700">TECHNOLOGY</text>
-              <text x="890" y="72" fill="#eef7f1" font-size="20" font-weight="400">Fasilitas pengolahan hulu terbatas</text>
-              <text x="890" y="100" fill="#eef7f1" font-size="20" font-weight="400">(baru 3 TPS3R / 55 kelurahan)</text>
-
-              <!-- Bottom 3 Bones -->
-              <line x1="255" y1="326" x2="340" y2="220" stroke="rgba(158,192,174,0.55)" stroke-width="2.5"/>
-              <text x="20" y="356" fill="#2dd4bf" font-size="17" font-weight="700">ENVIRONMENT</text>
-              <text x="20" y="390" fill="#eef7f1" font-size="20" font-weight="400">Tekanan perkotaan memperbesar</text>
-              <text x="20" y="418" fill="#eef7f1" font-size="20" font-weight="400">volume timbulan sampah harian</text>
-
-              <line x1="685" y1="326" x2="770" y2="220" stroke="#fbbf24" stroke-width="3.5"/>
-              <text x="455" y="356" fill="#fbbf24" font-size="17" font-weight="700">DATA &amp; RESOURCES</text>
-              <text x="455" y="390" fill="#fff" font-size="20" font-weight="500">Data timbulan &amp; kapasitas TPA belum</text>
-              <text x="455" y="418" fill="#fff" font-size="20" font-weight="500">terpublikasi rinci dan berkala</text>
-
-              <line x1="1110" y1="326" x2="1195" y2="220" stroke="#fb7185" stroke-width="4"/>
-              <text x="890" y="356" fill="#fb7185" font-size="17" font-weight="800">★ POLICY &amp; GOVERNANCE (UTAMA)</text>
-              <text x="890" y="390" fill="#fff" font-size="20.5" font-weight="600">Regulasi &amp; insentif pengurangan</text>
-              <text x="890" y="418" fill="#fff" font-size="20.5" font-weight="600">sampah dari sumber belum kuat</text>
-            </svg>
+          <div class="rise" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+            <img
+              src="./assets/fishbone.png"
+              alt="Diagram Fishbone 6 faktor penyebab tekanan beban TPA Supit Urang"
+              style="width:100%;max-height:460px;object-fit:contain;background:#ffffff;border-radius:16px;padding:12px 18px;box-shadow:0 20px 50px rgba(2,10,7,0.42)"
+            />
           </div>
 
           <div class="note-line danger rise" style="animation-delay:80ms;padding-left:26px;border-left-width:4px;font-size:23px;line-height:1.5">
