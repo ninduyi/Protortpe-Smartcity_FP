@@ -404,5 +404,33 @@
     }
   };
 
-  window.SWDeck.slides.push(ahpSlide, solusiUtamaSlide, arsitekturSlide, workflowSlide, prototypeSlide);
+  /* ---------- Slide 15: Galeri Tangkapan Layar Website SmartWaste (Murni Foto, Tanpa Tulisan) ---------- */
+  const galeriWebSlide = {
+    id: 'galeri-web',
+    chapter: CH.solusi,
+    title: 'Galeri Website SmartWaste',
+    notes: `
+      <p><b>Galeri Visual Website SmartWaste:</b> Tunjukkan 4 bagian utama prototype web kita — halaman beranda (Hero 3D), penjelajah Prototype 3D interaktif, bagian Modul Pirolisis Plastik, serta halaman khusus Full Dashboard Monitoring.</p>`,
+    mount(container) {
+      container.innerHTML = `
+        <div class="stage-body rise" style="top:54px;bottom:64px;left:132px;right:88px;justify-content:center">
+          <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:26px;width:100%;height:100%">
+            <div style="border-radius:16px;overflow:hidden;box-shadow:0 22px 54px rgba(2,10,7,0.52);background:#f2f6f2">
+              <img src="./assets/web-hero.png" alt="Beranda SmartWaste" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block" />
+            </div>
+            <div style="border-radius:16px;overflow:hidden;box-shadow:0 22px 54px rgba(2,10,7,0.52);background:#f2f6f2">
+              <img src="./assets/web-dashboard.png" alt="Full Dashboard SmartWaste" style="width:100%;height:100%;object-fit:cover;object-position:top left;display:block" />
+            </div>
+            <div style="border-radius:16px;overflow:hidden;box-shadow:0 22px 54px rgba(2,10,7,0.52);background:#f2f6f2">
+              <img src="./assets/web-prototype.png" alt="Prototype 3D SmartWaste" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block" />
+            </div>
+            <div style="border-radius:16px;overflow:hidden;box-shadow:0 22px 54px rgba(2,10,7,0.52);background:#f2f6f2">
+              <img src="./assets/web-pyrolysis.png" alt="Modul Pirolisis SmartWaste" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block" />
+            </div>
+          </div>
+        </div>`;
+    }
+  };
+
+  window.SWDeck.slides.push(ahpSlide, solusiUtamaSlide, arsitekturSlide, workflowSlide, prototypeSlide, galeriWebSlide);
 })();

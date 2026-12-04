@@ -147,6 +147,9 @@
     prototype: [
       'Berikut tampilan prototype rancangan kami. Di sebelah kiri adalah model 3D Mini Smart Waste Sorter yang dilengkapi kamera USB dan LED di bagian atas, area inspeksi dan empat wadah terpisah, empat load cell di bawah wadah, serta unit kontrol Mini PC. Di sebelah kanan adalah tampilan Dashboard Monitoring SmartWaste dari web prototype kami yang menampilkan total berat tercatat, komposisi per kategori, dan riwayat pencatatan harian. Angka di dashboard ini merupakan data simulasi demo antarmuka.'
     ],
+    'galeri-web': [
+      'Berikut cuplikan lengkap halaman website prototype SmartWaste kami — mulai dari halaman utama, tampilan konsol full dashboard pemantauan TPS3R, penjelajah model 3D komponen pemilah, hingga rincian konsep modul pirolisis plastik.'
+    ],
     penutup: [
       'Sebagai penutup, implementasi SmartWaste diharapkan menghadirkan empat dampak: mengurangi beban TPA bagi lingkungan, mendukung pengambilan keputusan berbasis data bagi pemerintahan, membuka nilai tambah ekonomi sirkular, dan mendorong budaya pemilahan di masyarakat. SmartWaste bukan sekadar teknologi pemilah sampah, melainkan langkah membangun pengelolaan sampah Kota Malang yang lebih terukur, terintegrasi, dan berbasis data dari hulu. Sampah Dipilah, Berat Tercatat, Data Terbaca—Smart Environment for a Sustainable City.'
     ],

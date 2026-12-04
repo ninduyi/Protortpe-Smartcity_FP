@@ -1565,3 +1565,83 @@
   line-height: 1.52;
   color: #eef7f1;
 }
+
+/* ---------- Slide 09: Unified Solid White 2x2 Stakeholder Box (Sharp Corners) ---------- */
+.stake-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5px;
+  background: #cbd5e1;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 22px 54px rgba(2, 10, 7, 0.46);
+  margin: auto 0;
+}
+
+.stake-cell {
+  background: #ffffff;
+  padding: 32px 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stake-cell-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.stake-cell h3 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0b3d2c;
+}
+
+.stake-tag {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.stake-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.stake-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 20.5px;
+  font-weight: 400;
+  line-height: 1.48;
+  color: #1e293b;
+}
+
+.stake-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #146348;
+}
+
+.stake-list li b {
+  font-weight: 700;
+  color: #0f172a;
+}

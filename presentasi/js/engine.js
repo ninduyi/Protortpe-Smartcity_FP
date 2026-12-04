@@ -202,6 +202,7 @@
       arsitektur: 'flow',
       workflow: 'tech',
       prototype: 'tech',
+      'galeri-web': 'tech',
       penutup: 'celebrate',
       referensi: 'celebrate'
     };
@@ -219,10 +220,10 @@
             <circle cx="378" cy="216" r="4.5" fill="${pal.c}" opacity="0.82"/>
             <path d="M138 112 L143 100 L148 112 L160 117 L148 122 L143 134 L138 122 L126 117 Z" fill="${pal.c}" opacity="0.88"/>
           </svg>
-          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:260px;height:210px;opacity:0.86" viewBox="0 0 260 210" fill="none">
-            ${dots(pal.a, 16, 18, 5, 3)}
-            <path d="M14 114 L14 196 L124 196" stroke="${pal.b}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
-            <path d="M32 132 L32 180 L98 180" stroke="${pal.c}" stroke-width="2.8" stroke-linecap="round" opacity="0.78"/>
+          <svg class="decor-float" style="position:absolute;bottom:22px;left:24px;width:118px;height:170px;opacity:0.86" viewBox="0 0 118 170" fill="none">
+            ${dots(pal.a, 16, 16, 3, 3)}
+            <path d="M14 96 L14 156 L88 156" stroke="${pal.b}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+            <path d="M28 112 L28 142 L68 142" stroke="${pal.c}" stroke-width="2.6" stroke-linecap="round" opacity="0.78"/>
           </svg>
           <svg style="position:absolute;bottom:-16px;right:150px;width:540px;height:140px;opacity:0.65" viewBox="0 0 540 140" fill="none">
             <path d="M12 118 Q140 30 272 86 T528 42" stroke="${pal.a}" stroke-width="3" stroke-dasharray="9 9"/>
@@ -245,10 +246,10 @@
             <circle cx="152" cy="116" r="6.5" fill="${pal.b}" opacity="0.88"/>
             <path d="M180 78 L185 66 L190 78 L202 83 L190 88 L185 100 L180 88 L168 83 Z" fill="${pal.c}" opacity="0.88"/>
           </svg>
-          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:250px;height:210px;opacity:0.88" viewBox="0 0 250 210" fill="none">
-            ${dots(pal.c, 18, 16, 4, 4)}
-            <path d="M14 128 L14 198 L116 198" stroke="${pal.a}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M32 146 L32 182 L92 182" stroke="${pal.b}" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+          <svg class="decor-float" style="position:absolute;bottom:22px;left:24px;width:118px;height:170px;opacity:0.88" viewBox="0 0 118 170" fill="none">
+            ${dots(pal.c, 16, 16, 3, 3)}
+            <path d="M14 96 L14 156 L88 156" stroke="${pal.a}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 112 L28 142 L68 142" stroke="${pal.b}" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>
           </svg>
           <svg style="position:absolute;bottom:-18px;right:156px;width:540px;height:130px;opacity:0.65" viewBox="0 0 540 130" fill="none">
             <path d="M18 112 Q180 28 330 84 T528 50" stroke="${pal.b}" stroke-width="2.8" stroke-dasharray="8 8"/>
@@ -269,10 +270,10 @@
             <circle cx="192" cy="144" r="5.5" fill="${pal.a}" opacity="0.86"/>
             <circle cx="366" cy="276" r="6.5" fill="${pal.c}" opacity="0.82"/>
           </svg>
-          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:260px;height:210px;opacity:0.88" viewBox="0 0 260 210" fill="none">
-            ${dots(pal.a, 18, 20, 4, 4)}
-            <path d="M14 120 L14 198 L120 198" stroke="${pal.c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M30 138 L30 182 L94 182" stroke="${pal.b}" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+          <svg class="decor-float" style="position:absolute;bottom:22px;left:24px;width:118px;height:170px;opacity:0.88" viewBox="0 0 118 170" fill="none">
+            ${dots(pal.a, 16, 16, 3, 3)}
+            <path d="M14 96 L14 156 L88 156" stroke="${pal.c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 112 L28 142 L68 142" stroke="${pal.b}" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>
           </svg>
           <svg style="position:absolute;bottom:-16px;right:150px;width:580px;height:144px;opacity:0.68" viewBox="0 0 580 144" fill="none">
             <path d="M12 120 Q150 32 292 88 T568 44" stroke="${pal.a}" stroke-width="3" stroke-dasharray="9 9"/>
@@ -294,10 +295,10 @@
             <circle cx="376" cy="145" r="6" fill="${pal.c}"/>
             <path d="M158 96 L163 84 L168 96 L180 101 L168 106 L163 118 L158 106 L146 101 Z" fill="${pal.c}" opacity="0.9"/>
           </svg>
-          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:260px;height:210px;opacity:0.88" viewBox="0 0 260 210" fill="none">
-            ${dots(pal.a, 18, 18, 5, 3)}
-            <path d="M14 118 L14 198 L122 198" stroke="${pal.b}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M30 136 L30 182 L94 182" stroke="${pal.c}" stroke-width="2.8" stroke-linecap="round" opacity="0.8"/>
+          <svg class="decor-float" style="position:absolute;bottom:22px;left:24px;width:118px;height:170px;opacity:0.88" viewBox="0 0 118 170" fill="none">
+            ${dots(pal.a, 16, 16, 3, 3)}
+            <path d="M14 96 L14 156 L88 156" stroke="${pal.b}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 112 L28 142 L68 142" stroke="${pal.c}" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
           </svg>
           <svg style="position:absolute;bottom:-14px;right:154px;width:540px;height:130px;opacity:0.65" viewBox="0 0 540 130" fill="none">
             <path d="M14 112 Q150 30 286 84 T528 48" stroke="${pal.a}" stroke-width="3" stroke-dasharray="8 9"/>
@@ -324,10 +325,10 @@
             <circle cx="318" cy="76" r="5" fill="#fff"/>
             <circle cx="262" cy="212" r="4" fill="#fff"/>
           </svg>
-          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:250px;height:210px;opacity:0.88" viewBox="0 0 250 210" fill="none">
-            ${dots(pal.b, 18, 18, 4, 4)}
-            <path d="M14 122 L14 198 L120 198" stroke="${pal.a}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M30 140 L30 182 L94 182" stroke="${pal.c}" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+          <svg class="decor-float" style="position:absolute;bottom:22px;left:24px;width:118px;height:170px;opacity:0.88" viewBox="0 0 118 170" fill="none">
+            ${dots(pal.b, 16, 16, 3, 3)}
+            <path d="M14 96 L14 156 L88 156" stroke="${pal.a}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 112 L28 142 L68 142" stroke="${pal.c}" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>
           </svg>
           <svg style="position:absolute;bottom:-18px;right:152px;width:540px;height:132px;opacity:0.65" viewBox="0 0 540 132" fill="none">
             <path d="M16 116 Q160 28 302 86 T530 48" stroke="${pal.a}" stroke-width="3" stroke-dasharray="9 9"/>
@@ -350,10 +351,10 @@
             <path d="M198 68 L202 58 L206 68 L216 72 L206 76 L202 86 L198 76 L188 72 Z" fill="${pal.a}" opacity="0.88"/>
             <circle cx="372" cy="274" r="7" fill="${pal.b}" opacity="0.86"/>
           </svg>
-          <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:260px;height:210px;opacity:0.9" viewBox="0 0 260 210" fill="none">
-            ${dots(pal.a, 16, 18, 5, 4)}
-            <path d="M14 126 L14 200 L122 200" stroke="${pal.b}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M30 144 L30 184 L96 184" stroke="${pal.a}" stroke-width="2.8" stroke-linecap="round" opacity="0.84"/>
+          <svg class="decor-float" style="position:absolute;bottom:22px;left:24px;width:118px;height:170px;opacity:0.9" viewBox="0 0 118 170" fill="none">
+            ${dots(pal.a, 16, 16, 3, 3)}
+            <path d="M14 96 L14 156 L88 156" stroke="${pal.b}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 112 L28 142 L68 142" stroke="${pal.a}" stroke-width="2.6" stroke-linecap="round" opacity="0.84"/>
           </svg>
           <svg style="position:absolute;bottom:-16px;right:150px;width:580px;height:144px;opacity:0.7" viewBox="0 0 580 144" fill="none">
             <path d="M12 124 Q154 28 296 86 T568 42" stroke="${pal.a}" stroke-width="3" stroke-dasharray="9 9"/>
@@ -376,10 +377,10 @@
           <path d="M154 128 L159 116 L164 128 L176 133 L164 138 L159 150 L154 138 L142 133 Z" fill="#fbbf24" opacity="0.9"/>
           <circle cx="366" cy="268" r="6.5" fill="${pal.b}" opacity="0.86"/>
         </svg>
-        <svg class="decor-float" style="position:absolute;bottom:34px;left:98px;width:260px;height:210px;opacity:0.88" viewBox="0 0 260 210" fill="none">
-          ${dots(pal.a, 16, 18, 5, 3)}
-          <path d="M14 118 L14 198 L122 198" stroke="${pal.b}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M30 136 L30 182 L94 182" stroke="${pal.c}" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+        <svg class="decor-float" style="position:absolute;bottom:22px;left:24px;width:118px;height:170px;opacity:0.88" viewBox="0 0 118 170" fill="none">
+          ${dots(pal.a, 16, 16, 3, 3)}
+          <path d="M14 96 L14 156 L88 156" stroke="${pal.b}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 112 L28 142 L68 142" stroke="${pal.c}" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>
         </svg>
         <svg style="position:absolute;bottom:-16px;right:150px;width:560px;height:142px;opacity:0.68" viewBox="0 0 560 142" fill="none">
           <path d="M14 120 Q150 28 288 86 T550 44" stroke="${pal.a}" stroke-width="3" stroke-dasharray="9 9"/>

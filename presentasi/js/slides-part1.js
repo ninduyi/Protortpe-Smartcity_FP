@@ -588,56 +588,54 @@
         <div class="stage-body">
           <p class="slide-lead rise" style="font-size:23px;color:#eaf5ee">Keberhasilan SmartWaste membutuhkan kerja sama empat kelompok pihak berdasarkan <b style="font-weight:700;color:var(--mint)">pengaruh dan tingkat dampaknya</b> (<i>Mendelow's Matrix</i>):</p>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px 56px;flex:1;align-content:center" class="rise">
+          <div class="stake-box rise">
             <!-- Kuadran B: Manage Closely -->
-            <div style="border-top:4px solid var(--mint);padding-top:18px;display:flex;flex-direction:column;gap:12px">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
-                <h3 style="margin:0;font-size:28px;font-weight:800;color:var(--mint)">1. Penggerak Utama</h3>
-                <span class="eyebrow" style="font-size:14px">Manage Closely · Kuadran B</span>
+            <div class="stake-cell">
+              <div class="stake-cell-head">
+                <h3>1. Penggerak Utama</h3>
+                <span class="stake-tag">Manage Closely · Kuadran B</span>
               </div>
-              <ul class="clean-list" style="gap:10px">
-                <li style="font-size:20.5px"><b>DLH Kota Malang</b> — pengelola sistem dan pengambil keputusan teknis.</li>
-                <li style="font-size:20.5px"><b>Komisi C DPRD</b> — pengawasan program dan dukungan kebijakan.</li>
+              <ul class="stake-list">
+                <li><b>DLH Kota Malang</b> — pengelola sistem dan pengambil keputusan teknis.</li>
+                <li><b>Komisi C DPRD</b> — pengawasan program dan dukungan kebijakan.</li>
               </ul>
             </div>
 
             <!-- Kuadran D: Keep Informed -->
-            <div style="border-top:4px solid var(--amber);padding-top:18px;display:flex;flex-direction:column;gap:12px">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
-                <h3 style="margin:0;font-size:28px;font-weight:800;color:var(--amber)">2. Pelaksana &amp; Warga Terdampak</h3>
-                <span class="eyebrow amber" style="font-size:14px">Keep Informed · Kuadran D</span>
+            <div class="stake-cell">
+              <div class="stake-cell-head">
+                <h3>2. Pelaksana &amp; Warga Terdampak</h3>
+                <span class="stake-tag">Keep Informed · Kuadran D</span>
               </div>
-              <ul class="clean-list amber" style="gap:10px">
-                <li style="font-size:20.5px"><b>Pengelola TPS3R &amp; Bank Sampah</b> — pelaksana operasional pemilahan harian.</li>
-                <li style="font-size:20.5px"><b>Warga sekitar TPA, kader, &amp; pemulung</b> — pihak paling terdampak, ikut memilah &amp; mengawasi.</li>
+              <ul class="stake-list">
+                <li><b>Pengelola TPS3R &amp; Bank Sampah</b> — pelaksana operasional pemilahan harian.</li>
+                <li><b>Warga sekitar TPA, kader, &amp; pemulung</b> — pihak paling terdampak, ikut memilah &amp; mengawasi.</li>
               </ul>
             </div>
 
             <!-- Kuadran A: Keep Satisfied -->
-            <div style="border-top:4px solid var(--sky);padding-top:18px;display:flex;flex-direction:column;gap:12px">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
-                <h3 style="margin:0;font-size:28px;font-weight:800;color:var(--sky)">3. Pendukung Anggaran &amp; Publik</h3>
-                <span class="eyebrow sky" style="font-size:14px">Keep Satisfied · Kuadran A</span>
+            <div class="stake-cell">
+              <div class="stake-cell-head">
+                <h3>3. Pendukung Anggaran &amp; Publik</h3>
+                <span class="stake-tag">Keep Satisfied · Kuadran A</span>
               </div>
-              <ul class="clean-list sky" style="gap:10px">
-                <li style="font-size:20.5px"><b>Bappeda Kota Malang</b> — integrasi program ke perencanaan dan anggaran kota.</li>
-                <li style="font-size:20.5px"><b>Usaha Horeka/Retail &amp; Diskominfo</b> — peluang dukungan CSR &amp; komunikasi publik.</li>
+              <ul class="stake-list">
+                <li><b>Bappeda Kota Malang</b> — integrasi program ke perencanaan dan anggaran kota.</li>
+                <li><b>Usaha Horeka/Retail &amp; Diskominfo</b> — peluang dukungan CSR &amp; komunikasi publik.</li>
               </ul>
             </div>
 
             <!-- Kuadran C: Monitor -->
-            <div style="border-top:4px solid rgba(148,163,184,0.55);padding-top:18px;display:flex;flex-direction:column;gap:12px">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
-                <h3 style="margin:0;font-size:28px;font-weight:800;color:#cbd5e1">4. Mitra Evaluasi &amp; Riset</h3>
-                <span class="eyebrow muted" style="font-size:14px">Monitor · Kuadran C</span>
+            <div class="stake-cell">
+              <div class="stake-cell-head">
+                <h3>4. Mitra Evaluasi &amp; Riset</h3>
+                <span class="stake-tag">Monitor · Kuadran C</span>
               </div>
-              <ul class="clean-list" style="gap:10px">
-                <li style="font-size:20.5px"><b>Akademisi &amp; Peneliti (UB, ITN, UM)</b> — evaluasi teknis independen dan pengembangan teknologi lanjutan.</li>
+              <ul class="stake-list">
+                <li><b>Akademisi &amp; Peneliti (UB, ITN, UM)</b> — evaluasi teknis independen dan pengembangan teknologi lanjutan.</li>
               </ul>
             </div>
           </div>
-
-          <div class="foot-caption">*Hasil pemetaan analisis kelompok dari sumber sekunder, belum merupakan kesepakatan kemitraan resmi seluruh pihak.</div>
         </div>`;
     }
   };

@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2b22">
+  <title>SmartWaste Console | Dashboard Pemantauan TPS3R Kota Malang</title>
+  <link rel="icon" href="../assets/logo-3d.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef4ef;
+      --surface: #ffffff;
+      --sidebar: #09211a;
+      --sidebar-hover: rgba(110, 231, 154, 0.1);
+      --ink: #0b1b14;
+      --muted: #4b5f55;
+      --line: #d4e1d7;
+      --green: #146348;
+      --green-dark: #0d2b22;
+      --accent: #6ee79a;
+      --radius: 16px;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 500 13.5px/1.55 var(--font); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    /* App Shell */
+    .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      background: linear-gradient(180deg, #0b261e 0%, #071b15 100%);
+      color: #e6f4ec;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      border-right: 1px solid rgba(110, 231, 154, 0.14);
+    }
+    .sb-brand { display: flex; align-items: center; gap: 11px; padding: 4px 6px; }
+    .sb-brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); }
+    .sb-brand b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.03em; color: #fff; line-height: 1.1; }
+    .sb-brand small { display: block; font-size: 11px; color: rgba(110, 231, 154, .82); font-weight: 600; margin-top: 2px; }
+
+    .sb-section { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(223, 243, 228, .48); padding: 0 10px; margin-bottom: 6px; }
+    .sb-nav { display: grid; gap: 4px; }
+    .sb-link {
+      width: 100%; border: 0; background: transparent; color: rgba(230, 244, 236, .8);
+      display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 11px;
+      font-size: 13px; font-weight: 600; text-align: left; transition: .15s;
+    }
+    .sb-link svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .sb-link:hover { background: var(--sidebar-hover); color: #fff; }
+    .sb-link.active { background: rgba(110, 231, 154, 0.18); color: var(--accent); font-weight: 700; }
+
+    .sb-unit-card {
+      margin-top: auto;
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(110, 231, 154, 0.16);
+      display: grid; gap: 6px;
+    }
+    .sb-unit-head { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; color: #fff; }
+    .sb-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(110, 231, 154, .22); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    .sb-unit-card small { font-size: 11px; color: rgba(223, 243, 228, .7); line-height: 1.45; }
+    .sb-back {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 12px; border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .04);
+      color: #dff3e4; font-size: 12px; font-weight: 700; transition: .15s;
+    }
+    .sb-back:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+
+    /* Main Workspace */
+    .main { display: flex; flex-direction: column; min-width: 0; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--line);
+      padding: 13px 26px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .tb-title h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.03em; color: var(--green-dark); }
+    .tb-title small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+    .tb-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .ctrl-select {
+      background: #f4f9f5; color: var(--green-dark); border: 1.5px solid #c6d8cb;
+      border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; outline: none;
+    }
+    .ctrl-select:focus { border-color: var(--green); }
+    .ctrl-seg { display: inline-flex; background: #edf4ee; border: 1.5px solid #d1dfd4; border-radius: 10px; padding: 3px; gap: 2px; }
+    .ctrl-seg button { border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 700; transition: .15s; }
+    .ctrl-seg button.active { background: var(--green-dark); color: var(--accent); }
+    .ctrl-btn {
+      border: 1.5px solid #c6d8cb; background: #fff; color: var(--green-dark);
+      border-radius: 10px; padding: 7px 12px; font-size: 11.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; transition: .15s;
+    }
+    .ctrl-btn:hover { background: var(--green-dark); color: var(--accent); border-color: var(--green-dark); }
+    .ctrl-btn.is-live { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .ctrl-btn.danger { border-color: #fca5a5; color: #b91c1c; background: #fff5f5; }
+    .ctrl-btn.danger:hover { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .sim-pill { font-size: 10px; font-weight: 800; letter-spacing: .08em; background: #dcfce7; color: #166534; padding: 6px 10px; border-radius: 999px; border: 1px solid #bbf7d0; }
+
+    /* Alert Banner */
+    .alert-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 26px; background: #fef2f2; border-bottom: 1.5px solid #fecaca;
+      color: #991b1b; font-size: 12.5px; font-weight: 600;
+    }
+    .alert-bar.show { display: flex; }
+    .alert-bar button { border: 1px solid #fca5a5; background: #fff; color: #991b1b; border-radius: 8px; padding: 5px 12px; font-size: 11.5px; font-weight: 700; }
+
+    /* Content Area */
+    .content { padding: 22px 26px 34px; display: grid; gap: 18px; max-width: 1520px; width: 100%; margin: 0 auto; }
+    .view-hidden { display: none !important; }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .kpi {
+      background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 5px;
+      box-shadow: 0 4px 14px rgba(13, 43, 34, 0.04); transition: border-color .15s;
+    }
+    .kpi:hover { border-color: #9dc5ab; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .kpi-top span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e6f6ec; color: #146348; }
+    .badge.warn { background: #fef3c7; color: #b45309; }
+    .badge.danger { background: #fee2e2; color: #b91c1c; }
+    .kpi strong { font-size: 27px; font-weight: 800; line-height: 1.1; letter-spacing: -.04em; color: var(--green-dark); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi small { font-size: 11.5px; color: #617469; font-weight: 500; }
+    .kpi-bar { height: 6px; border-radius: 99px; background: #e6efe8; overflow: hidden; margin-top: 4px; }
+    .kpi-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #146348, #34d399); transition: width .3s; }
+
+    /* Panels */
+    .row-analytics { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 16px; }
+    .row-ops { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; }
+    .panel {
+      background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 20px 22px; min-width: 0; display: flex; flex-direction: column;
+      box-shadow: 0 4px 16px rgba(13, 43, 34, 0.04);
+    }
+    .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .panel-head b { font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; display: block; }
+    .panel-head span { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+
+    /* Trend Chart */
+    .trend-wrap { position: relative; flex: 1; min-height: 235px; }
+    .trend-svg { width: 100%; height: 240px; display: block; overflow: visible; }
+    .trend-tip {
+      position: absolute; pointer-events: none; background: var(--green-dark); color: #fff;
+      font-size: 11.5px; font-weight: 600; padding: 7px 11px; border-radius: 9px;
+      box-shadow: 0 10px 24px rgba(13, 43, 34, .28); opacity: 0; transition: opacity .15s; white-space: nowrap; z-index: 5;
+    }
+    .legend { display: flex; gap: 14px; align-items: center; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+
+    /* Donut & Bars */
+    .donut-layout { display: grid; grid-template-columns: 148px 1fr; gap: 20px; align-items: center; flex: 1; }
+    .donut-wrap { position: relative; width: 148px; height: 148px; margin: auto; }
+    .donut-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+    .donut-center strong { font-size: 21px; font-weight: 800; line-height: 1.1; color: var(--green-dark); font-variant-numeric: tabular-nums; }
+    .donut-center small { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .bar-list { display: grid; gap: 12px; }
+    .bar-line { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: #32453b; }
+    .bar-line-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .bar-track { height: 8px; border-radius: 99px; background: #e8efe9; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width .28s; }
+    .bar-fill.org { background: #2ea866; } .bar-fill.pla { background: #3b82f6; }
+    .bar-fill.krt { background: #eab308; } .bar-fill.res { background: #64748b; }
+
+    /* Bins */
+    .bin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .bin-card { border: 1.5px solid #dde8df; border-radius: 13px; padding: 14px 15px; background: #fbfdfb; display: flex; flex-direction: column; gap: 8px; }
+    .bin-card.warn { border-color: #fcd34d; background: #fffbeb; }
+    .bin-card.full { border-color: #fca5a5; background: #fef2f2; }
+    .bin-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .bin-head b { font-size: 12.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .bin-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+    .bin-pct { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .bin-track { height: 9px; border-radius: 99px; background: #e5eee7; overflow: hidden; }
+    .bin-fill { height: 100%; border-radius: 99px; transition: width .3s; }
+    .bin-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); }
+    .bin-empty-btn { border: 1px solid #c9dacd; background: #fff; color: var(--green-dark); border-radius: 7px; padding: 4px 10px; font-size: 10.5px; font-weight: 700; transition: .15s; }
+    .bin-empty-btn:hover { background: var(--green-dark); color: var(--accent); border-color: var(--green-dark); }
+
+    /* Input Simulator & Sensors */
+    .sim-form { display: grid; grid-template-columns: 1.05fr 1.15fr 84px auto; gap: 8px; align-items: center; }
+    .sim-input { width: 100%; border: 1.5px solid #cbd9ce; border-radius: 10px; padding: 8px 11px; font-size: 12.5px; font-weight: 500; background: #fff; color: var(--ink); outline: none; }
+    .sim-input:focus { border-color: var(--green); }
+    .sim-submit { border: 0; background: var(--green-dark); color: #fff; border-radius: 10px; padding: 9px 15px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .sim-submit:hover { background: var(--green); }
+    .demo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+    .demo-actions button { border: 1.5px solid #c5d5c8; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; color: var(--green-dark); transition: .15s; }
+    .demo-actions button:hover { background: var(--green-dark); border-color: var(--green-dark); color: var(--accent); }
+    .sensor-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 15px; padding-top: 14px; border-top: 1px solid #e4ede6; }
+    .sensor-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 10px; background: #f4f9f5; border: 1px solid #dde9e0; font-size: 11.5px; }
+    .sensor-ok { color: #15803d; font-weight: 700; font-size: 11px; }
+    .sensor-warn { color: #b91c1c; font-weight: 700; font-size: 11px; }
+
+    /* Log Table */
+    .log-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .log-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .log-pill { border: 1px solid #cddbce; background: #fff; color: #3d5046; border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; transition: .15s; }
+    .log-pill.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+    .log-search { border: 1.5px solid #cbd9ce; border-radius: 10px; padding: 7px 12px; font-size: 12px; min-width: 240px; outline: none; background: #fafcfa; }
+    .log-search:focus { border-color: var(--green); background: #fff; }
+    .history { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .history th { text-align: left; color: #5a6d62; font-weight: 700; padding: 9px 11px; background: #f3f8f4; border-bottom: 1.5px solid #dce7de; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+    .history td { padding: 10px 11px; border-bottom: 1px solid #ebf1ec; color: #21322a; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .history tr.row-new td { background: #ecfdf3; }
+    .cat-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .cat-badge.org { background: #dcfce7; color: #166534; } .cat-badge.pla { background: #dbeafe; color: #1d4ed8; }
+    .cat-badge.krt { background: #fef9c3; color: #a16207; } .cat-badge.res { background: #f1f5f9; color: #475569; }
+    .conf-meter { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; color: #14533e; }
+    .conf-meter i { display: inline-block; width: 42px; height: 6px; border-radius: 99px; background: #e2ece5; overflow: hidden; }
+    .conf-meter i b { display: block; height: 100%; background: #22c55e; border-radius: 99px; }
+    .sync-badge { font-size: 11px; font-weight: 700; color: #15803d; }
+    .foot-note { font-size: 11.5px; color: #62756a; margin: 12px 0 0; line-height: 1.5; }
+
+    @media (max-width: 1120px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 18px; }
+      .sb-section, .sb-unit-card { display: none; }
+      .sb-nav { display: flex; flex-wrap: wrap; }
+      .sb-back { margin-left: auto; }
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .row-analytics, .row-ops { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar, .content { padding-left: 14px; padding-right: 14px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .donut-layout, .bin-grid, .sensor-strip { grid-template-columns: 1fr; }
+      .sim-form { grid-template-columns: 1fr 1fr; }
+      .log-search { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a class="sb-brand" href="../index.html">
+        <img src="../assets/logo-3d.jpg" alt="Logo SmartWaste">
+        <div>
+          <b>SmartWaste</b>
+          <small>DLH &amp; TPS3R Console</small>
+        </div>
+      </a>
+
+      <div>
+        <div class="sb-section">Menu Pemantauan</div>
+        <nav class="sb-nav" id="sbNav">
+          <button type="button" class="sb-link active" data-view="all">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Ringkasan Lengkap
+          </button>
+          <button type="button" class="sb-link" data-view="analytics">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-7"/></svg>
+            Analitik &amp; Tren
+          </button>
+          <button type="button" class="sb-link" data-view="devices">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            Wadah &amp; Perangkat IoT
+          </button>
+          <button type="button" class="sb-link" data-view="logs">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+            Log Pencatatan &amp; CSV
+          </button>
+        </nav>
+      </div>
+
+      <div class="sb-unit-card">
+        <div class="sb-unit-head"><span class="sb-pulse"></span><span id="sbUnitCode">TPS3R-MLG-01 Online</span></div>
+        <small id="sbUnitDesc">Mini PC Edge AI · 4× Load Cell HX711 · Kamera USB + LED · Enkripsi TLS 1.2+</small>
+      </div>
+
+      <a class="sb-back" href="../index.html">← Kembali ke Halaman Utama</a>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main">
+      <header class="topbar">
+        <div class="tb-title">
+          <h1 id="pageHeading">Dashboard Pemantauan TPS3R Kota Malang</h1>
+          <small id="dashStatusLine">TPS3R-MLG-01 · Edge AI Aktif · Sinkron terakhir: --:--:-- WIB</small>
+        </div>
+        <div class="tb-controls">
+          <select id="unitSelect" class="ctrl-select" aria-label="Pilih lokasi TPS3R">
+            <option value="buring">TPS3R Kel. Buring (Pilot)</option>
+            <option value="mulyorejo">TPS3R Kel. Mulyorejo</option>
+            <option value="sukun">TPS3R Kec. Sukun</option>
+          </select>
+          <div class="ctrl-seg" role="tablist" aria-label="Rentang waktu">
+            <button type="button" class="active" data-range="day">Hari Ini</button>
+            <button type="button" data-range="week">7 Hari</button>
+            <button type="button" data-range="month">30 Hari</button>
+          </div>
+          <button type="button" id="btnLiveStream" class="ctrl-btn">▶ Live Simulasi</button>
+          <button type="button" id="btnTestAlarm" class="ctrl-btn danger">⚡ Uji Alarm</button>
+          <button type="button" id="btnExportCsv" class="ctrl-btn">↓ Ekspor CSV</button>
+          <span class="sim-pill">DATA SIMULASI</span>
+        </div>
+      </header>
+
+      <div id="dashAlertBar" class="alert-bar" role="alert">
+        <span id="dashAlertText">⚠ Peringatan sistem.</span>
+        <button type="button" id="btnDismissAlert">Tandai Ditangani</button>
+      </div>
+
+      <main class="content">
+        <!-- KPI Row -->
+        <section class="kpi-grid" data-section="kpi">
+          <div class="kpi">
+            <div class="kpi-top"><span>Total tercatat</span><em class="badge" id="kpiTotalDelta">+8,4%</em></div>
+            <strong id="totalWeight">128,5 kg</strong>
+            <small id="kpiEventSub">642 objek terdeteksi</small>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span>Potensi alih TPA</span><em class="badge" id="kpiDivDelta">Hulu</em></div>
+            <strong id="diversionRate">82,7%</strong>
+            <div class="kpi-bar"><i id="diversionBar" style="width:82.7%"></i></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span>Plastik PE/PP</span><em class="badge" id="kpiPyroDelta">~22,6 L*</em></div>
+            <strong id="plasticWeight">36,4 kg</strong>
+            <small>Estimasi konseptual pirolisis</small>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span>Keyakinan AI</span><em class="badge" id="kpiLatDelta">0,42 dtk</em></div>
+            <strong id="aiConfidence">92,4%</strong>
+            <small>Target rancangan ≥ 85%</small>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span>Status perangkat</span><em class="badge" id="kpiHealthBadge">4/4 Normal</em></div>
+            <strong id="sensorUptime">99,4%</strong>
+            <small id="kpiHealthSub">Load cell, kamera &amp; DB lokal</small>
+          </div>
+        </section>
+
+        <!-- Analytics Row -->
+        <section class="row-analytics" data-section="analytics">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <b id="trendHeading">Tren pemilahan per jam (kg)</b>
+                <span>Perbandingan sampah terpilah hulu vs residu yang menuju TPA</span>
+              </div>
+              <div class="legend">
+                <span><i style="background:#146348"></i>Terpilah (Hulu)</span>
+                <span><i style="background:#94a3b8"></i>Residu (TPA)</span>
+              </div>
+            </div>
+            <div class="trend-wrap">
+              <svg id="trendSvg" class="trend-svg" viewBox="0 0 700 240" preserveAspectRatio="none" aria-label="Grafik tren pemilahan"></svg>
+              <div id="trendTip" class="trend-tip"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><b>Komposisi 4 kategori</b><span>Distribusi berat kumulatif</span></div>
+              <span id="compPeriodLabel" style="font-weight:700;color:var(--green)">Hari Ini</span>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <svg viewBox="0 0 120 120" id="donutSvg" aria-label="Diagram donat komposisi"></svg>
+                <div class="donut-center">
+                  <strong id="donutTotal">128,5</strong>
+                  <small>kg total</small>
+                </div>
+              </div>
+              <div class="bar-list" id="categoryBars"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Operations & IoT Row -->
+        <section class="row-ops" data-section="devices">
+          <div class="panel">
+            <div class="panel-head">
+              <div><b>Kapasitas 4 wadah (Load Cell HX711)</b><span>Ambang peringatan otomatis: 85% dari 60 kg / wadah</span></div>
+            </div>
+            <div class="bin-grid" id="binGrid"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><b>Uji input kamera AI &amp; kesehatan sensor</b><span>Simulasikan deteksi sampah masuk secara langsung</span></div>
+            </div>
+            <form id="simForm" class="sim-form">
+              <select id="simCat" class="sim-input" aria-label="Kategori sampah">
+                <option value="plastic">Plastik PE/PP</option>
+                <option value="organic">Organik</option>
+                <option value="paper">Kertas/logam</option>
+                <option value="residual">Residu</option>
+              </select>
+              <input id="simObj" class="sim-input" type="text" placeholder="Nama objek" value="Botol HDPE">
+              <input id="simKg" class="sim-input" type="number" min="0.02" max="25" step="0.02" value="0.25" aria-label="Berat kg">
+              <button type="submit" class="sim-submit">+ Catat</button>
+            </form>
+            <div class="demo-actions">
+              <button type="button" data-add="plastic">+ Botol PET (0,18 kg)</button>
+              <button type="button" data-add="organic">+ Organik (0,35 kg)</button>
+              <button type="button" data-add="paper">+ Kardus (0,42 kg)</button>
+              <button type="button" data-add="residual">+ Multilayer (0,15 kg)</button>
+            </div>
+            <div class="sensor-strip">
+              <div class="sensor-chip"><span>Kamera USB + LED</span><span class="sensor-ok">● Online · 24 FPS</span></div>
+              <div class="sensor-chip"><span>4× Load Cell HX711</span><span class="sensor-ok">● Terkalibrasi</span></div>
+              <div class="sensor-chip"><span>Termokopel Reaktor</span><span id="sensorTemp" class="sensor-ok">● 358°C Normal</span></div>
+              <div class="sensor-chip"><span>Sensor Gas Indikasi</span><span id="sensorGas" class="sensor-ok">● 115 ppm Aman</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Logs Row -->
+        <section class="panel" data-section="logs">
+          <div class="panel-head" style="margin-bottom:10px">
+            <div><b>Log pencatatan pemilahan (Database Lokal → Google Sheets)</b><span>Rekam jejak waktu, kategori AI, keyakinan, dan berat wadah</span></div>
+            <span id="historyCount" style="font-weight:700">Menampilkan 8 catatan</span>
+          </div>
+          <div class="log-toolbar">
+            <div class="log-filters">
+              <button type="button" class="log-pill active" data-filter="all">Semua</button>
+              <button type="button" class="log-pill" data-filter="organic">Organik</button>
+              <button type="button" class="log-pill" data-filter="plastic">Plastik</button>
+              <button type="button" class="log-pill" data-filter="paper">Kertas/logam</button>
+              <button type="button" class="log-pill" data-filter="residual">Residu</button>
+            </div>
+            <input id="logSearch" class="log-search" type="search" placeholder="Cari objek atau ID kejadian...">
+          </div>
+          <div style="overflow:auto">
+            <table class="history">
+              <thead>
+                <tr><th>Waktu</th><th>ID</th><th>Objek terdeteksi</th><th>Kategori</th><th>Keyakinan AI</th><th>Berat</th><th>Sinkronisasi</th></tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+          <p class="foot-note">*Seluruh data di dashboard merupakan simulasi antarmuka (Proof of Concept) untuk memperlihatkan alur pemantauan TPS3R &amp; DLH Kota Malang; estimasi liter pirolisis menggunakan rasio literatur LDPE ~62% (konseptual).</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const BIN_CAPACITY = 60;
+    const META = {
+      organic:  { label: 'Organik',      short: 'Wadah 01', color: '#2ea866', cls: 'org', sample: 'Sisa sayur & buah', weight: 0.35 },
+      plastic:  { label: 'Plastik',      short: 'Wadah 02', color: '#3b82f6', cls: 'pla', sample: 'Botol PET/PE',      weight: 0.18 },
+      paper:    { label: 'Kertas/logam', short: 'Wadah 03', color: '#eab308', cls: 'krt', sample: 'Kardus & kaleng',   weight: 0.42 },
+      residual: { label: 'Residu',       short: 'Wadah 04', color: '#64748b', cls: 'res', sample: 'Bungkus multilayer',weight: 0.15 }
+    };
+    const LIVE_POOL = [
+      { key: 'plastic',  obj: 'Botol mineral PE',  weight: 0.16, conf: 95 },
+      { key: 'organic',  obj: 'Sisa kulit buah',   weight: 0.44, conf: 91 },
+      { key: 'paper',    obj: 'Kardus kemasan',    weight: 0.52, conf: 94 },
+      { key: 'plastic',  obj: 'Gelas plastik PP',  weight: 0.11, conf: 89 },
+      { key: 'residual', obj: 'Sachet multilayer', weight: 0.08, conf: 87 },
+      { key: 'organic',  obj: 'Daun & ranting',    weight: 0.65, conf: 93 },
+      { key: 'paper',    obj: 'Kaleng minuman',    weight: 0.22, conf: 96 }
+    ];
+
+    const UNITS = {
+      buring: {
+        code: 'TPS3R-MLG-01', name: 'TPS3R Kel. Buring', uptime: '99,4%', lat: '0,42 dtk', delta: '+8,4%',
+        bins: { organic: 42.8, plastic: 36.4, paper: 27.1, residual: 22.2 }, eventsBase: 642,
+        trends: {
+          day:   { labels: ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00'], sorted: [11.2,14.8,18.4,15.6,10.2,13.4,12.8,9.9], residu: [2.8,3.2,4.1,3.4,2.1,2.6,2.3,1.7] },
+          week:  { labels: ['Sen','Sel','Rab','Kam','Jum','Sab','Min'], sorted: [104,118,112,126,119,142,134], residu: [24,26,23,25,22,29,27] },
+          month: { labels: ['Mgg 1','Mgg 2','Mgg 3','Mgg 4'], sorted: [720,768,815,856], residu: [182,175,168,162] }
+        }
+      },
+      mulyorejo: {
+        code: 'TPS3R-MLG-02', name: 'TPS3R Kel. Mulyorejo', uptime: '98,9%', lat: '0,46 dtk', delta: '+5,2%',
+        bins: { organic: 49.2, plastic: 31.0, paper: 24.5, residual: 26.8 }, eventsBase: 588,
+        trends: {
+          day:   { labels: ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00'], sorted: [12.4,15.1,16.8,14.2,9.8,12.0,13.6,10.8], residu: [3.5,4.0,4.4,3.8,2.9,3.1,2.8,2.3] },
+          week:  { labels: ['Sen','Sel','Rab','Kam','Jum','Sab','Min'], sorted: [98,108,105,114,112,132,126], residu: [28,30,27,29,26,33,31] },
+          month: { labels: ['Mgg 1','Mgg 2','Mgg 3','Mgg 4'], sorted: [680,712,748,795], residu: [210,198,192,188] }
+        }
+      },
+      sukun: {
+        code: 'TPS3R-MLG-03', name: 'TPS3R Kec. Sukun', uptime: '99,1%', lat: '0,40 dtk', delta: '+11,1%',
+        bins: { organic: 38.6, plastic: 44.5, paper: 29.8, residual: 19.4 }, eventsBase: 715,
+        trends: {
+          day:   { labels: ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00'], sorted: [13.0,16.4,19.2,17.5,11.4,14.6,11.9,8.9], residu: [2.2,2.8,3.1,2.9,2.0,2.4,2.1,1.9] },
+          week:  { labels: ['Sen','Sel','Rab','Kam','Jum','Sab','Min'], sorted: [115,124,129,135,128,151,144], residu: [21,22,20,23,20,25,24] },
+          month: { labels: ['Mgg 1','Mgg 2','Mgg 3','Mgg 4'], sorted: [790,835,882,926], residu: [164,158,152,149] }
+        }
+      }
+    };
+
+    const RANGE_MULT = { day: 1, week: 7.4, month: 29.5 };
+    const RANGE_LABEL = { day: 'Hari Ini', week: '7 Hari Terakhir', month: '30 Hari Terakhir' };
+    let currentUnit = 'buring', currentRange = 'day', currentFilter = 'all', searchQuery = '', liveTimer = null, eventSeq = 1048, alarmActive = false;
+
+    const nowTime = () => new Date().toTimeString().slice(0, 8);
+    const fmt1 = (n) => n.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const fmt2 = (n) => n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const records = [
+      { id: 'SW-1048', time: '14:52:18', unit: 'buring',    sample: 'Botol PET 600ml',      key: 'plastic',  weight: 0.18, conf: 96, sync: 'Tersinkron' },
+      { id: 'SW-1047', time: '14:50:44', unit: 'buring',    sample: 'Kulit pisang & sayur', key: 'organic',  weight: 0.34, conf: 92, sync: 'Tersinkron' },
+      { id: 'SW-1046', time: '14:48:09', unit: 'buring',    sample: 'Kardus minuman',       key: 'paper',    weight: 0.42, conf: 95, sync: 'Tersinkron' },
+      { id: 'SW-1045', time: '14:45:31', unit: 'buring',    sample: 'Bungkus multilayer',   key: 'residual', weight: 0.06, conf: 88, sync: 'Tersinkron' },
+      { id: 'SW-1044', time: '14:41:55', unit: 'buring',    sample: 'Gelas plastik PP',     key: 'plastic',  weight: 0.12, conf: 93, sync: 'Tersinkron' },
+      { id: 'SW-1043', time: '14:38:12', unit: 'mulyorejo', sample: 'Sisa dapur organik',   key: 'organic',  weight: 0.58, conf: 90, sync: 'Tersinkron' },
+      { id: 'SW-1042', time: '14:35:04', unit: 'sukun',     sample: 'Jerigen HDPE kecil',   key: 'plastic',  weight: 0.36, conf: 97, sync: 'Tersinkron' },
+      { id: 'SW-1041', time: '14:31:27', unit: 'buring',    sample: 'Kaleng aluminium',     key: 'paper',    weight: 0.24, conf: 94, sync: 'Tersinkron' }
+    ];
+
+    /* Sidebar View Switcher */
+    const VIEW_TITLES = {
+      all: 'Dashboard Pemantauan TPS3R Kota Malang',
+      analytics: 'Analitik & Tren Pemilahan Sampah',
+      devices: 'Status Wadah Load Cell & Perangkat IoT',
+      logs: 'Log Pencatatan Pemilahan & Ekspor Data'
+    };
+    document.querySelectorAll('#sbNav .sb-link').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.view;
+        document.querySelectorAll('#sbNav .sb-link').forEach((b) => b.classList.toggle('active', b === btn));
+        document.getElementById('pageHeading').textContent = VIEW_TITLES[view] || VIEW_TITLES.all;
+        document.querySelectorAll('[data-section]').forEach((sec) => {
+          const name = sec.dataset.section;
+          const show = view === 'all' || name === 'kpi' || name === view;
+          sec.classList.toggle('view-hidden', !show);
+        });
+      });
+    });
+
+    function getDisplayWeights() {
+      const u = UNITS[currentUnit], m = RANGE_MULT[currentRange];
+      return { organic: u.bins.organic * m, plastic: u.bins.plastic * m, paper: u.bins.paper * m, residual: u.bins.residual * m };
+    }
+
+    function renderTrendChart() {
+      const t = UNITS[currentUnit].trends[currentRange];
+      const svg = document.getElementById('trendSvg');
+      const tip = document.getElementById('trendTip');
+      const W = 700, H = 240, padL = 42, padR = 16, padT = 18, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const totals = t.labels.map((_, i) => t.sorted[i] + t.residu[i]);
+      const maxVal = Math.max(...totals, 10) * 1.16;
+
+      let html = '';
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (plotH * g) / 4;
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4ede6" stroke-dasharray="${g === 4 ? '' : '4 4'}"/>`;
+        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#6b7f74" font-size="11" font-weight="600">${Math.round(maxVal * (1 - g / 4))}</text>`;
+      }
+
+      const slotW = plotW / t.labels.length;
+      const barW = Math.min(40, slotW * 0.46);
+      const pts = [];
+
+      t.labels.forEach((lbl, i) => {
+        const cx = padL + slotW * i + slotW / 2;
+        const hSorted = (t.sorted[i] / maxVal) * plotH;
+        const hRes = (t.residu[i] / maxVal) * plotH;
+        const ySorted = padT + plotH - hSorted;
+        const yRes = ySorted - hRes;
+        pts.push(`${cx.toFixed(1)},${ySorted.toFixed(1)}`);
+
+        html += `<g class="trend-bar-g" data-idx="${i}" style="cursor:pointer">`;
+        html += `<rect x="${cx - slotW * 0.42}" y="${padT}" width="${slotW * 0.84}" height="${plotH}" fill="transparent"/>`;
+        html += `<rect x="${cx - barW / 2}" y="${ySorted}" width="${barW}" height="${hSorted}" rx="4" fill="#146348"/>`;
+        html += `<rect x="${cx - barW / 2}" y="${yRes}" width="${barW}" height="${Math.max(2, hRes - 1.5)}" rx="4" fill="#94a3b8"/>`;
+        html += `<text x="${cx}" y="${H - 9}" text-anchor="middle" fill="#52655b" font-size="11.5" font-weight="600">${lbl}</text>`;
+        html += `</g>`;
+      });
+
+      html += `<polyline fill="none" stroke="#34d399" stroke-width="2.4" points="${pts.join(' ')}"/>`;
+      pts.forEach((p) => { const [x, y] = p.split(','); html += `<circle cx="${x}" cy="${y}" r="3.8" fill="#fff" stroke="#146348" stroke-width="2"/>`; });
+      svg.innerHTML = html;
+
+      svg.querySelectorAll('.trend-bar-g').forEach((g) => {
+        g.addEventListener('mouseenter', (ev) => {
+          const i = Number(g.dataset.idx);
+          const tot = t.sorted[i] + t.residu[i];
+          const pct = tot ? ((t.sorted[i] / tot) * 100).toFixed(0) : 0;
+          tip.innerHTML = `${t.labels[i]} · Terpilah <b>${fmt1(t.sorted[i])} kg</b> (${pct}%) · Residu <b>${fmt1(t.residu[i])} kg</b>`;
+          const rect = svg.parentElement.getBoundingClientRect();
+          tip.style.left = Math.min(rect.width - 260, Math.max(8, ev.clientX - rect.left - 80)) + 'px';
+          tip.style.top = '8px';
+          tip.style.opacity = '1';
+        });
+        g.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+      });
+
+      document.getElementById('trendHeading').textContent =
+        currentRange === 'day' ? 'Tren pemilahan per jam (kg)' : currentRange === 'week' ? 'Tren pemilahan 7 hari (kg)' : 'Tren pemilahan 30 hari (kg)';
+    }
+
+    function renderDonutAndBars(w, total) {
+      const R = 44, C = 2 * Math.PI * R;
+      let offset = 0;
+      const segs = Object.keys(META).map((k) => {
+        const len = (total ? w[k] / total : 0) * C;
+        const el = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${META[k].color}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"/>`;
+        offset += len;
+        return el;
+      }).join('');
+      document.getElementById('donutSvg').innerHTML = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="#eaf1ec" stroke-width="16"/>${segs}`;
+      document.getElementById('donutTotal').textContent = fmt1(total);
+      document.getElementById('compPeriodLabel').textContent = RANGE_LABEL[currentRange];
+
+      document.getElementById('categoryBars').innerHTML = Object.keys(META).map((k) => {
+        const pct = total ? (w[k] / total) * 100 : 0;
+        return `<div class="bar-line">
+          <div class="bar-line-top">
+            <span>${META[k].label}</span>
+            <span>${fmt1(w[k])} kg <small style="color:#6b7f74;font-weight:500">(${pct.toFixed(0)}%)</small></span>
+          </div>
+          <div class="bar-track"><div class="bar-fill ${META[k].cls}" style="width:${pct.toFixed(1)}%"></div></div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderBins() {
+      const u = UNITS[currentUnit];
+      let fullCount = 0;
+      const grid = document.getElementById('binGrid');
+      grid.innerHTML = Object.keys(META).map((k) => {
+        const kg = u.bins[k];
+        const pct = Math.min(100, (kg / BIN_CAPACITY) * 100);
+        const isFull = pct >= 85, isWarn = pct >= 70 && !isFull;
+        if (isFull) fullCount++;
+        return `<div class="bin-card ${isFull ? 'full' : isWarn ? 'warn' : ''}">
+          <div class="bin-head">
+            <b><span class="bin-dot" style="background:${META[k].color}"></span>${META[k].short} · ${META[k].label}</b>
+            <span class="bin-pct" style="color:${isFull ? '#b91c1c' : isWarn ? '#b45309' : '#146348'}">${pct.toFixed(0)}%</span>
+          </div>
+          <div class="bin-track"><div class="bin-fill" style="width:${pct.toFixed(1)}%;background:${isFull ? '#dc2626' : isWarn ? '#f59e0b' : META[k].color}"></div></div>
+          <div class="bin-foot">
+            <span>${fmt1(kg)} / ${BIN_CAPACITY} kg${isFull ? ' · <b>Penuh</b>' : ''}</span>
+            <button type="button" class="bin-empty-btn" data-empty="${k}">Kosongkan</button>
+          </div>
+        </div>`;
+      }).join('');
+      grid.querySelectorAll('[data-empty]').forEach((btn) => {
+        btn.addEventListener('click', () => { UNITS[currentUnit].bins[btn.dataset.empty] = 2.4; renderDashboard(); });
+      });
+
+      const badge = document.getElementById('kpiHealthBadge');
+      const sub = document.getElementById('kpiHealthSub');
+      if (alarmActive) { badge.textContent = '⚠ Alarm Aktif'; badge.className = 'badge danger'; sub.textContent = 'Cek notifikasi reaktor / wadah'; }
+      else if (fullCount > 0) { badge.textContent = `${fullCount} Wadah ≥85%`; badge.className = 'badge warn'; sub.textContent = 'Perlu pengosongan wadah segera'; }
+      else { badge.textContent = '4/4 Normal'; badge.className = 'badge'; sub.textContent = 'Load cell, kamera & DB lokal'; }
+    }
+
+    function renderLog(highlightFirst = false) {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = records.filter((r) => {
+        if (currentFilter !== 'all' && r.key !== currentFilter) return false;
+        if (q && !`${r.id} ${r.sample} ${META[r.key].label}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('historyBody').innerHTML = filtered.slice(0, 12).map((r, idx) => `
+        <tr class="${highlightFirst && idx === 0 ? 'row-new' : ''}">
+          <td>${r.time}</td>
+          <td style="font-weight:700;color:#0d2b22">#${r.id}</td>
+          <td>${r.sample}</td>
+          <td><span class="cat-badge ${META[r.key].cls}">${META[r.key].label}</span></td>
+          <td><span class="conf-meter"><i><b style="width:${r.conf}%"></b></i>${r.conf}%</span></td>
+          <td style="font-weight:700">${fmt2(r.weight)} kg</td>
+          <td><span class="sync-badge">● ${r.sync}</span></td>
+        </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:20px">Tidak ada catatan yang cocok dengan filter.</td></tr>';
+      document.getElementById('historyCount').textContent = `Menampilkan ${Math.min(12, filtered.length)} dari ${filtered.length} catatan`;
+    }
+
+    function renderDashboard(highlightNew = false) {
+      const u = UNITS[currentUnit], w = getDisplayWeights();
+      const total = w.organic + w.plastic + w.paper + w.residual;
+      const divPct = total ? ((w.organic + w.plastic + w.paper) / total) * 100 : 0;
+      const avgConf = records.length ? records.reduce((s, r) => s + r.conf, 0) / records.length : 92.4;
+
+      document.getElementById('dashStatusLine').textContent = `${u.code} (${u.name}) · Edge AI Aktif · Sinkron terakhir: ${nowTime()} WIB`;
+      document.getElementById('sbUnitCode').textContent = `${u.code} Online`;
+      document.getElementById('totalWeight').textContent = fmt1(total) + ' kg';
+      document.getElementById('kpiTotalDelta').textContent = u.delta;
+      document.getElementById('kpiEventSub').textContent = `${Math.round(u.eventsBase * RANGE_MULT[currentRange]).toLocaleString('id-ID')} objek terdeteksi`;
+      document.getElementById('diversionRate').textContent = fmt1(divPct) + '%';
+      document.getElementById('diversionBar').style.width = divPct.toFixed(1) + '%';
+      document.getElementById('plasticWeight').textContent = fmt1(w.plastic) + ' kg';
+      document.getElementById('kpiPyroDelta').textContent = `~${fmt1(w.plastic * 0.62)} L*`;
+      document.getElementById('aiConfidence').textContent = fmt1(avgConf) + '%';
+      document.getElementById('kpiLatDelta').textContent = u.lat;
+      document.getElementById('sensorUptime').textContent = u.uptime;
+
+      renderTrendChart();
+      renderDonutAndBars(w, total);
+      renderBins();
+      renderLog(highlightNew);
+    }
+
+    function triggerAlert(msg, isReactor = false) {
+      alarmActive = true;
+      document.getElementById('dashAlertText').textContent = '⚠ ' + msg;
+      document.getElementById('dashAlertBar').classList.add('show');
+      if (isReactor) {
+        const st = document.getElementById('sensorTemp'), sg = document.getElementById('sensorGas');
+        st.textContent = '● 468°C > Ambang!'; st.className = 'sensor-warn';
+        sg.textContent = '● 420 ppm Indikasi!'; sg.className = 'sensor-warn';
+      }
+      renderBins();
+    }
+
+    function addDetection(key, sampleName, weightKg, confVal) {
+      const u = UNITS[currentUnit], kg = Math.max(0.02, Number(weightKg) || META[key].weight);
+      u.bins[key] = Number((u.bins[key] + kg).toFixed(2));
+      u.eventsBase += 1;
+      const last = u.trends.day.sorted.length - 1;
+      if (key === 'residual') u.trends.day.residu[last] = Number((u.trends.day.residu[last] + kg).toFixed(2));
+      else u.trends.day.sorted[last] = Number((u.trends.day.sorted[last] + kg).toFixed(2));
+      eventSeq += 1;
+      records.unshift({ id: `SW-${eventSeq}`, time: nowTime(), unit: currentUnit, sample: sampleName || META[key].sample, key, weight: kg, conf: confVal || (88 + Math.floor(Math.random() * 10)), sync: 'Tersinkron' });
+      if ((u.bins[key] / BIN_CAPACITY) * 100 >= 85) {
+        triggerAlert(`[${u.code}] ${META[key].short} (${META[key].label}) mencapai ${Math.min(100, Math.round((u.bins[key] / BIN_CAPACITY) * 100))}% — notifikasi petugas terkirim (Telegram/WA).`);
+      }
+      renderDashboard(true);
+    }
+
+    document.getElementById('btnDismissAlert').addEventListener('click', () => {
+      alarmActive = false;
+      document.getElementById('dashAlertBar').classList.remove('show');
+      const st = document.getElementById('sensorTemp'), sg = document.getElementById('sensorGas');
+      st.textContent = '● 358°C Normal'; st.className = 'sensor-ok';
+      sg.textContent = '● 115 ppm Aman'; sg.className = 'sensor-ok';
+      renderBins();
+    });
+    document.getElementById('btnTestAlarm').addEventListener('click', () => {
+      const u = UNITS[currentUnit];
+      triggerAlert(`[${u.code}] Alarm Reaktor Pirolisis: Suhu 468°C & gas 420 ppm — notifikasi bebas data pribadi terkirim ke petugas (latensi 18 dtk).`, true);
+    });
+    document.getElementById('unitSelect').addEventListener('change', (e) => { currentUnit = e.target.value; renderDashboard(); });
+    document.querySelectorAll('[data-range]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-range]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active'); currentRange = btn.dataset.range; renderDashboard();
+    }));
+    document.querySelectorAll('[data-add]').forEach((btn) => btn.addEventListener('click', () => {
+      const k = btn.dataset.add; addDetection(k, META[k].sample, META[k].weight);
+    }));
+    document.getElementById('simForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const k = document.getElementById('simCat').value;
+      addDetection(k, document.getElementById('simObj').value.trim() || META[k].sample, parseFloat(document.getElementById('simKg').value) || META[k].weight);
+    });
+    document.getElementById('simCat').addEventListener('change', (e) => {
+      const m = META[e.target.value]; document.getElementById('simObj').value = m.sample; document.getElementById('simKg').value = m.weight;
+    });
+    document.querySelectorAll('[data-filter]').forEach((btn) => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active'); currentFilter = btn.dataset.filter; renderLog();
+    }));
+    document.getElementById('logSearch').addEventListener('input', (e) => { searchQuery = e.target.value; renderLog(); });
+    document.getElementById('btnLiveStream').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (liveTimer) { clearInterval(liveTimer); liveTimer = null; btn.classList.remove('is-live'); btn.textContent = '▶ Live Simulasi'; }
+      else {
+        btn.classList.add('is-live'); btn.textContent = '■ Hentikan Live';
+        const fire = () => { const p = LIVE_POOL[Math.floor(Math.random() * LIVE_POOL.length)]; addDetection(p.key, p.obj, p.weight, p.conf); };
+        fire(); liveTimer = setInterval(fire, 2600);
+      }
+    });
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const u = UNITS[currentUnit];
+      const header = ['ID', 'Waktu', 'Unit', 'Objek', 'Kategori', 'Keyakinan_AI_%', 'Berat_kg', 'Status'];
+      const rows = records.map((r) => [r.id, r.time, u.code, `"${r.sample}"`, META[r.key].label, r.conf, r.weight.toFixed(2), r.sync]);
+      const blob = new Blob([[header.join(','), ...rows.map((r) => r.join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `smartwaste-log-${currentUnit}.csv`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    renderDashboard();
+  </script>
+</body>
+</html>
